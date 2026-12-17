@@ -135,6 +135,20 @@ export const UI_COPY = {
       isPlaceholder: true,
     },
   ],
+  spotlightPhotos: [
+    {
+      id: 'photo-1',
+      url: '', // ex: '/photos/foto-1.jpg'
+      caption: { pt: 'Foto 01 - coloque sua imagem em /public/photos/', en: 'Photo 01 - add your image in /public/photos/' },
+      placeholderHint: '/public/photos/foto-1.jpg',
+    },
+    {
+      id: 'photo-2',
+      url: '', // ex: '/photos/foto-2.jpg'
+      caption: { pt: 'Foto 02 - coloque sua imagem em /public/photos/', en: 'Photo 02 - add your image in /public/photos/' },
+      placeholderHint: '/public/photos/foto-2.jpg',
+    },
+  ],
   sections: {
     projects: {
       index: '01',

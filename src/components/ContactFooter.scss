@@ -1,0 +1,235 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.contact-footer {
+  padding-top: 5rem;
+  padding-bottom: 2.5rem;
+  background: $bg-surface;
+  border-top: 1px solid $border-light;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding-bottom: 4rem;
+
+  @media (min-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__title {
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+  }
+
+  &__subtitle {
+    font-size: 1rem;
+    color: $ink-secondary;
+    max-width: 480px;
+  }
+}
+
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.channel-card {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1rem 1.15rem;
+  border-radius: $radius-md;
+  border: 1px solid $border-light;
+  background: $bg-base;
+  text-align: left;
+  transition: all 0.2s $ease-out;
+
+  &:hover {
+    border-color: $ink-primary;
+    background: $bg-surface;
+    transform: translateY(-1px);
+  }
+
+  &--whatsapp:hover {
+    border-color: $status-green;
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-sm;
+    background: $bg-surface;
+    border: 1px solid $border-light;
+    display: grid;
+    place-items: center;
+    color: $ink-primary;
+    flex-shrink: 0;
+
+    .channel-card--whatsapp & {
+      color: $status-green;
+      background: $status-green-soft;
+      border-color: $status-green-border;
+    }
+  }
+
+  strong {
+    display: block;
+    font-family: $font-display;
+    font-size: 0.95rem;
+    color: $ink-primary;
+  }
+
+  span {
+    font-size: 0.82rem;
+    color: $ink-muted;
+  }
+
+  &__action {
+    margin-left: auto;
+    color: $ink-muted;
+  }
+}
+
+.contact-form {
+  @include card-base;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  background: $bg-base;
+
+  &__submit {
+    width: 100%;
+    padding-block: 0.88rem;
+  }
+
+  &__notice {
+    font-family: $font-mono;
+    font-size: 0.76rem;
+    color: $accent;
+    text-align: center;
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  label {
+    font-family: $font-mono;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: $ink-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border-radius: $radius-sm;
+    border: 1px solid $border-light;
+    background: $bg-surface;
+    font-family: $font-sans;
+    font-size: 0.92rem;
+    color: $ink-primary;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+    &::placeholder {
+      color: $ink-subtle;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $accent;
+      box-shadow: 0 0 0 3px $accent-soft;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.75rem;
+  border-top: 1px solid $border-light;
+
+  @media (min-width: 640px) {
+    flex-direction: row;
+  }
+
+  &__copy {
+    font-family: $font-mono;
+    font-size: 0.76rem;
+    color: $ink-muted;
+  }
+
+  &__links {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: $font-mono;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: $ink-secondary;
+
+      &:hover {
+        color: $accent;
+      }
+    }
+  }
+}
+
+.footer-easter-eggs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: $ink-muted;
+  opacity: 0.35;
+  transition: opacity 0.25s ease;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  .egg-icon {
+    transition: color 0.18s ease, transform 0.18s ease;
+
+    &:hover {
+      color: $accent;
+      transform: translateY(-2px);
+    }
+  }
+
+  .egg-cat {
+    width: 22px;
+    height: 18px;
+    color: $ink-primary;
+  }
+}

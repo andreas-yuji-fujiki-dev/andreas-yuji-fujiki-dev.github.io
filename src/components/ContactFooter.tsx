@@ -6,6 +6,7 @@ import {
   Dumbbell,
   Gamepad2,
   Github,
+  Instagram,
   Linkedin,
   Mail,
   MessageCircle,
@@ -122,6 +123,25 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                   {copied ? <Check size={16} /> : <Copy size={16} />}
                 </span>
               </button>
+
+              <a
+                href={PROFILE_LINKS.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="channel-card channel-card--instagram"
+              >
+                <div className="channel-card__icon">
+                  <Instagram size={18} />
+                </div>
+                <div>
+                  <strong>Instagram · @sun.developer</strong>
+                  <span>
+                    {lang === 'pt'
+                      ? 'Bastidores, código e dia a dia como dev'
+                      : 'Behind the scenes, code & daily dev life'}
+                  </span>
+                </div>
+              </a>
             </div>
           </div>
 
@@ -215,6 +235,10 @@ export function ContactFooter({ lang }: ContactFooterProps) {
             <a href={PROFILE_LINKS.linkedin} target="_blank" rel="noreferrer">
               <Linkedin size={16} />
               <span>LinkedIn</span>
+            </a>
+            <a href={PROFILE_LINKS.instagram} target="_blank" rel="noreferrer">
+              <Instagram size={16} />
+              <span>Instagram</span>
             </a>
           </div>
         </div>

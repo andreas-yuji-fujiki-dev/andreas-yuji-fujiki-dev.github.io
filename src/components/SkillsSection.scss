@@ -1,0 +1,206 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.45rem;
+  margin-bottom: 2.25rem;
+
+  @media (min-width: 760px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.skill-card {
+  @include card-base;
+  padding: 1.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+
+  &--accent {
+    background: $bg-elevated;
+    border-color: $border-strong;
+  }
+
+  &__icon {
+    color: $ink-muted;
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 0.15rem;
+
+    .skill-card--accent & {
+      color: $accent;
+    }
+  }
+
+  &__title {
+    font-size: 1.12rem;
+    font-weight: 700;
+  }
+
+  &__subtitle {
+    font-size: 0.88rem;
+    color: $ink-muted;
+    margin-bottom: 0.4rem;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+  }
+}
+
+.skill-chip {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.3rem 0.6rem;
+  border-radius: $radius-sm;
+  background: $bg-subtle;
+  border: 1px solid $border-light;
+  color: $ink-primary;
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: $ink-primary;
+  }
+}
+
+.skills-extras {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.45rem;
+
+  @media (min-width: 960px) {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+.extra-panel {
+  @include card-base;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  &__title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+  }
+
+  &__icon {
+    color: $accent;
+  }
+
+  &__tag {
+    @include mono-label;
+    font-size: 0.66rem;
+    color: $ink-muted;
+  }
+
+  &__server-badge {
+    font-family: $font-mono;
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: $ink-primary;
+    background: $bg-subtle;
+    border: 1px solid $border-strong;
+    padding: 0.18rem 0.55rem;
+    border-radius: $radius-sm;
+  }
+
+  &__desc {
+    font-size: 0.88rem;
+    color: $ink-secondary;
+    line-height: 1.58;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+
+    span {
+      font-family: $font-mono;
+      font-size: 0.73rem;
+      font-weight: 500;
+      padding: 0.28rem 0.6rem;
+      border-radius: $radius-sm;
+      background: $bg-subtle;
+      border: 1px solid $border-light;
+      color: $ink-primary;
+    }
+  }
+}
+
+.distro-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+}
+
+.distro-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.distro-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.6rem;
+  border-radius: $radius-sm;
+  border: 1px solid $border-light;
+  background: $bg-base;
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: $ink-primary;
+
+  &__idx {
+    font-size: 0.65rem;
+    color: $ink-muted;
+  }
+
+  &__now {
+    font-style: normal;
+    font-size: 0.63rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $accent;
+    font-weight: 700;
+  }
+
+  &.is-current {
+    border-color: $ink-primary;
+    background: $bg-subtle;
+    font-weight: 700;
+  }
+}
+
+.distro-arrow {
+  color: $ink-subtle;
+  flex-shrink: 0;
+}

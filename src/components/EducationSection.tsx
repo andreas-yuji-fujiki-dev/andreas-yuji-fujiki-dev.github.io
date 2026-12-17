@@ -40,11 +40,11 @@ export function EducationSection({ lang }: EducationSectionProps) {
               <div>
                 <h3 className="unisa-card__title">
                   {lang === 'pt'
-                    ? 'Bacharelado em Engenharia de Software'
-                    : 'B.Sc. in Software Engineering'}
+                    ? 'Bacharelado em Engenharia de Software (EAD)'
+                    : 'B.Sc. in Software Engineering (EAD / Remote)'}
                 </h3>
                 <p className="unisa-card__sub">
-                  UNISA · Universidade Santo Amaro · {lang === 'pt' ? 'Início 01/2026' : 'Started Jan 2026'} (8{' '}
+                  UNISA · Universidade Santo Amaro · {lang === 'pt' ? 'Modalidade EAD · Início 01/2026' : 'Remote Degree · Started Jan 2026'} (8{' '}
                   {lang === 'pt' ? 'semestres' : 'semesters'})
                 </p>
               </div>

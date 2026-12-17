@@ -98,11 +98,12 @@ export function Hero({ lang }: HeroProps) {
         <div className="hero__visual">
           <div className="hero__visual-header">
             <span className="hero__status-pill">{copy.badge[lang]}</span>
+          </div>
+          <div className="spec-card-wrap">
             <div className="spec-cat-perch" title="meow.sh">
               <BlackCatSvg className="spec-cat-svg" />
             </div>
-          </div>
-          <div className="spec-card">
+            <div className="spec-card">
             <div className="spec-card__topbar">
               <div className="spec-card__dots" aria-hidden="true">
                 <span />
@@ -265,6 +266,7 @@ export function Hero({ lang }: HeroProps) {
               </span>
               <span className="spec-card__ready">● READY TO SHIP</span>
             </div>
+          </div>
           </div>
         </div>
       </div>

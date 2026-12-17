@@ -63,10 +63,9 @@
 
   &__visual-header {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.5rem;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 0.75rem;
   }
 
   &__status-pill {
@@ -139,13 +138,18 @@
   }
 }
 
-.spec-cat-perch {
+.spec-card-wrap {
   position: relative;
-  margin-bottom: -9px;
-  margin-right: 14px;
+}
+
+.spec-cat-perch {
+  position: absolute;
+  top: -22px;
+  right: 20px;
   z-index: 2;
   color: $ink-primary;
   opacity: 0.85;
+  line-height: 0;
   transition: transform 0.25s $ease-out, opacity 0.2s ease;
 
   &:hover {

@@ -4,6 +4,7 @@
 .featured-grid {
   display: grid;
   grid-template-columns: 1fr;
+  align-items: start;
   gap: 1.75rem;
   margin-bottom: 3.25rem;
 

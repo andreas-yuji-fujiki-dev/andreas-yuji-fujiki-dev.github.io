@@ -133,9 +133,15 @@ function ProjectCardCarousel({ images, projectTitle, lang }: ProjectCardCarousel
 }
 
 export function ProjectsSection({ lang }: ProjectsSectionProps) {
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [expandedIds, setExpandedIds] = useState<string[]>([]);
   const [archiveFilter, setArchiveFilter] = useState<FilterOption>('all');
   const [showArchive, setShowArchive] = useState(false);
+
+  const toggleProject = (id: string) => {
+    setExpandedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
 
   const section = UI_COPY.sections.projects;
 
@@ -163,7 +169,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
 
         <div className="featured-grid">
           {FEATURED_PROJECTS.map((project, idx) => {
-            const isOpen = expandedId === project.id;
+            const isOpen = expandedIds.includes(project.id);
             return (
               <article
                 key={project.id}
@@ -220,7 +226,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                   <button
                     type="button"
                     className="case-card__toggle"
-                    onClick={() => setExpandedId(isOpen ? null : project.id)}
+                    onClick={() => toggleProject(project.id)}
                   >
                     <Layers size={15} />
                     <span>

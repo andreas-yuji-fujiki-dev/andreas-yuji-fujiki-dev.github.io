@@ -1,7 +1,16 @@
 import { useState } from 'react';
-import { ArrowUpRight, ChevronDown, ChevronUp, FolderGit2, Layers } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  FolderGit2,
+  Image as ImageIcon,
+  Layers,
+} from 'lucide-react';
 import { ARCHIVE_PROJECTS, FEATURED_PROJECTS, UI_COPY } from '../data/portfolioData';
-import { ArchiveCategory, Language } from '../types/portfolio';
+import { ArchiveCategory, Language, ProjectImage } from '../types/portfolio';
 import './ProjectsSection.scss';
 
 interface ProjectsSectionProps {
@@ -10,8 +19,88 @@ interface ProjectsSectionProps {
 
 type FilterOption = 'all' | ArchiveCategory;
 
+interface ProjectCardCarouselProps {
+  images: ProjectImage[];
+  projectTitle: string;
+  lang: Language;
+}
+
+function ProjectCardCarousel({ images, projectTitle, lang }: ProjectCardCarouselProps) {
+  const [idx, setIdx] = useState(0);
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
+
+  if (!images.length) return null;
+
+  const current = images[idx];
+  const hasValidImg = Boolean(current.url && !failed[current.id]);
+
+  const goPrev = () => setIdx((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+  const goNext = () => setIdx((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+
+  return (
+    <div className="project-carousel" aria-label={`Imagens de ${projectTitle}`}>
+      <div className="project-carousel__stage">
+        {hasValidImg ? (
+          <img
+            src={current.url}
+            alt={current.caption[lang]}
+            className="project-carousel__img"
+            onError={() => setFailed((prev) => ({ ...prev, [current.id]: true }))}
+          />
+        ) : (
+          <div className="project-carousel__placeholder">
+            <ImageIcon size={20} strokeWidth={1.5} />
+            <span className="project-carousel__caption">{current.caption[lang]}</span>
+            <code className="project-carousel__hint">{current.placeholderHint}</code>
+          </div>
+        )}
+
+        {images.length > 1 && (
+          <div className="project-carousel__controls">
+            <button
+              type="button"
+              className="project-carousel__arrow"
+              onClick={goPrev}
+              aria-label={lang === 'pt' ? 'Imagem anterior' : 'Previous image'}
+            >
+              <ChevronLeft size={15} />
+            </button>
+            <button
+              type="button"
+              className="project-carousel__arrow"
+              onClick={goNext}
+              aria-label={lang === 'pt' ? 'Próxima imagem' : 'Next image'}
+            >
+              <ChevronRight size={15} />
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div className="project-carousel__bar">
+        <span className="project-carousel__bar-caption">{current.caption[lang]}</span>
+        {images.length > 1 && (
+          <div className="project-carousel__dots" role="tablist">
+            {images.map((img, i) => (
+              <button
+                key={img.id}
+                type="button"
+                role="tab"
+                aria-selected={i === idx}
+                aria-label={`${i + 1} / ${images.length}`}
+                className={`project-carousel__dot ${i === idx ? 'is-active' : ''}`}
+                onClick={() => setIdx(i)}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function ProjectsSection({ lang }: ProjectsSectionProps) {
-  const [expandedId, setExpandedId] = useState<string | null>('webswitch-browser');
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const [archiveFilter, setArchiveFilter] = useState<FilterOption>('all');
   const [showArchive, setShowArchive] = useState(false);
 
@@ -61,6 +150,13 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                 <h3 className="case-card__title">{project.title}</h3>
                 <p className="case-card__tagline">{project.tagline[lang]}</p>
 
+                {/* Always-visible image carousel */}
+                <ProjectCardCarousel
+                  images={project.images}
+                  projectTitle={project.title}
+                  lang={lang}
+                />
+
                 <div className="case-card__stack">
                   {project.stack.map((tech) => (
                     <span key={tech} className="pill-tag">
@@ -69,6 +165,7 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
                   ))}
                 </div>
 
+                {/* Descriptive texts appear below the carousel when expanded */}
                 {isOpen && (
                   <div className="case-card__details">
                     <div className="case-detail">

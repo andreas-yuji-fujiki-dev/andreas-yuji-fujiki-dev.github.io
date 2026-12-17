@@ -5,12 +5,20 @@ export interface LocalizedText {
   en: string;
 }
 
+export interface ProjectImage {
+  id: string;
+  url?: string;
+  caption: LocalizedText;
+  placeholderHint: string;
+}
+
 export interface FeaturedProject {
   id: string;
   title: string;
   tagline: LocalizedText;
   category: LocalizedText;
   year: string;
+  images: ProjectImage[];
   problem: LocalizedText;
   solution: LocalizedText;
   impact: LocalizedText;

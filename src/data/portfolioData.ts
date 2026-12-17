@@ -178,6 +178,20 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: { pt: 'Developer Tooling', en: 'Developer Tooling' },
     year: '2026',
     badge: { pt: 'Projeto Autoral', en: 'Flagship Build' },
+    images: [
+      {
+        id: 'ws-1',
+        url: '',
+        caption: { pt: 'Interface principal do WebSwitch Browser', en: 'WebSwitch Browser main interface' },
+        placeholderHint: '/public/projects/webswitch-1.png',
+      },
+      {
+        id: 'ws-2',
+        url: '',
+        caption: { pt: 'Troca rápida de contextos e fluxo via teclado', en: 'Fast context switching & keyboard flow' },
+        placeholderHint: '/public/projects/webswitch-2.png',
+      },
+    ],
     problem: {
       pt: 'Navegadores tradicionais são pensados para consumo genérico de mídia, gerando atrito quando devs precisam alternar contextos, ambientes locais, contas e ferramentas o dia inteiro.',
       en: 'Mainstream browsers optimize for general media consumption, creating friction when engineers constantly switch contexts, local environments, and dev tools.',
@@ -203,6 +217,20 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: { pt: 'Fullstack + IA + Self-Hosted', en: 'Fullstack + AI + Self-Hosted' },
     year: '2026',
     badge: { pt: 'Home Server + IA', en: 'Self-Hosted + AI' },
+    images: [
+      {
+        id: 'mk-1',
+        url: '',
+        caption: { pt: 'Dashboard Kanban, rotina e agenda', en: 'Kanban, routines & calendar dashboard' },
+        placeholderHint: '/public/projects/makkina-1.png',
+      },
+      {
+        id: 'mk-2',
+        url: '',
+        caption: { pt: 'Integração com Claude e alertas no WhatsApp', en: 'Claude AI integration & WhatsApp alerts' },
+        placeholderHint: '/public/projects/makkina-2.png',
+      },
+    ],
     problem: {
       pt: 'Ferramentas de produtividade costumam ficar espalhadas (tarefas em um app, rotina em outro, hábitos em outro) e sem automação conectada ao dia a dia.',
       en: 'Productivity tools are usually split across separate apps with little automation tied into daily habits and messaging.',
@@ -228,6 +256,20 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: { pt: 'Produto Fullstack · Freela', en: 'Fullstack Product · Client' },
     year: '2025',
     badge: { pt: 'Pagamentos & Produto', en: 'Payments & Product' },
+    images: [
+      {
+        id: 'mi-1',
+        url: '',
+        caption: { pt: 'Exploração de negócios locais e avaliações', en: 'Local business discovery & reviews' },
+        placeholderHint: '/public/projects/me-indica-1.png',
+      },
+      {
+        id: 'mi-2',
+        url: '',
+        caption: { pt: 'Planos de assinatura e painel do prestador', en: 'Subscription plans & provider dashboard' },
+        placeholderHint: '/public/projects/me-indica-2.png',
+      },
+    ],
     problem: {
       pt: 'Conectar clientes a prestadores de serviço confiáveis, permitindo que negócios se cadastrem, gerenciem horários e impulsionem sua visibilidade de forma recorrente.',
       en: 'Connect consumers to trusted local service providers while enabling businesses to manage listings and boost visibility via recurring plans.',
@@ -253,6 +295,20 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     category: { pt: 'Open Source · Linux', en: 'Open Source · Linux' },
     year: '2026',
     badge: { pt: 'Open Source', en: 'Open Source' },
+    images: [
+      {
+        id: 'om-1',
+        url: '',
+        caption: { pt: 'omarchy-storefront - gestão simplificada de apps', en: 'omarchy-storefront - streamlined app management' },
+        placeholderHint: '/public/projects/omarchy-storefront.png',
+      },
+      {
+        id: 'om-2',
+        url: '',
+        caption: { pt: 'omarchy-keymap-picker - seletor rápido de layout', en: 'omarchy-keymap-picker - quick keyboard layout picker' },
+        placeholderHint: '/public/projects/omarchy-keymap.png',
+      },
+    ],
     problem: {
       pt: 'Instalar/remover/atualizar pacotes e alternar layouts de teclado rapidamente no desktop Linux exigia comandos manuais repetitivos.',
       en: 'Installing, removing, and updating packages or switching keyboard layouts on Linux desktops required repetitive manual steps.',
@@ -278,6 +334,20 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     },
     category: { pt: 'Fintech / Pagamentos · Freela', en: 'Payments · Client' },
     year: '2025',
+    images: [
+      {
+        id: 'fto-1',
+        url: '',
+        caption: { pt: 'Checkout de assinatura e cadastro de cartão (Asaas)', en: 'Subscription checkout & card tokenization (Asaas)' },
+        placeholderHint: '/public/projects/fivetoone-1.png',
+      },
+      {
+        id: 'fto-2',
+        url: '',
+        caption: { pt: 'Fluxo de crédito, débito e cartão internacional', en: 'Credit, debit & international card flow' },
+        placeholderHint: '/public/projects/fivetoone-2.png',
+      },
+    ],
     problem: {
       pt: 'Uma escola de inglês enfrentava falhas no fluxo de assinatura, impedindo alunos de cadastrar cartões e pagar via débito, crédito ou cartão internacional.',
       en: 'An English school was losing conversions due to broken subscription billing across credit, debit, and international cards.',
@@ -302,6 +372,20 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     },
     category: { pt: 'Produto & Arquitetura', en: 'Product & Architecture' },
     year: '2025',
+    images: [
+      {
+        id: 'hab-1',
+        url: '',
+        caption: { pt: 'Landing page oficial do projeto Habilita', en: 'Habilita official landing page' },
+        placeholderHint: '/public/projects/habilita-1.png',
+      },
+      {
+        id: 'hab-2',
+        url: '',
+        caption: { pt: 'Arquitetura de informação e fluxos de usuário', en: 'Information architecture & user flows' },
+        placeholderHint: '/public/projects/habilita-2.png',
+      },
+    ],
     problem: {
       pt: 'Estruturar um novo produto digital do zero alinhando visão de negócio, restrições jurídicas, marketing, investidores e viabilidade técnica.',
       en: 'Shape a greenfield digital product from zero while aligning business goals, legal constraints, marketing, investors, and technical feasibility.',

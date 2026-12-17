@@ -195,9 +195,10 @@
   }
 
   &--current {
-    background: var(--edu-soft);
-    color: var(--edu-accent);
-    border: 1px solid var(--edu-border);
+    background: transparent;
+    color: $ink-secondary;
+    border: 1px solid $border-strong;
+    opacity: 0.75;
   }
 
   &--upcoming {

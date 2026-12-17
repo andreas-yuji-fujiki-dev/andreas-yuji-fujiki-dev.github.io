@@ -168,12 +168,14 @@ export function Hero({ lang }: HeroProps) {
                         : 'Software Eng. · UNISA (2026–2029)'}
                     </span>
                   </div>
-                  <div className="spec-row">
+                  <div className="spec-row spec-row--stack">
                     <span className="spec-row__key">core_stack</span>
                     <div className="spec-row__tags">
                       <span>TypeScript</span>
                       <span>React</span>
                       <span>Node</span>
+                      <span>PHP</span>
+                      <span>Laravel</span>
                       <span>AI</span>
                       <span>Cloud</span>
                       <span>Linux</span>

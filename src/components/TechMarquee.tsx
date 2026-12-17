@@ -51,6 +51,7 @@ const STACK_ITEMS = [
   { label: 'Azure', icon: Cloud },
   { label: 'SCSS / CSS3', icon: FileCode2 },
   { label: 'PHP', icon: Braces },
+  { label: 'Laravel', icon: Layers },
   { label: 'Omarchy Linux', icon: Terminal },
   { label: 'Ubuntu Server', icon: Server },
   { label: 'Asaas API', icon: CreditCard },

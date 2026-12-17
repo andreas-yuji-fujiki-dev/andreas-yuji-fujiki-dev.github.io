@@ -843,7 +843,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'MariaDB / MySQL',
       'REST APIs',
       'Asaas / Gateways',
-      'PHP (CRUD / Legacy)',
+      'PHP & Laravel',
     ],
   },
   {

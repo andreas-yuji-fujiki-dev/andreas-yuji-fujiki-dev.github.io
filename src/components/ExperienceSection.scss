@@ -47,8 +47,8 @@
 
   &__type {
     font-family: $font-mono;
-    font-size: 0.7rem;
-    color: $ink-muted;
+    font-size: 0.72rem;
+    color: $ink-secondary;
   }
 
   &__btn {
@@ -76,9 +76,10 @@
   }
 
   &__company {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: $ink-muted;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: $ink-primary;
+    opacity: 0.92;
   }
 
   &__summary {

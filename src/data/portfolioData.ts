@@ -163,6 +163,20 @@ export const UI_COPY = {
       placeholderHint: '/public/photos/foto-4.jpg',
     },
   ],
+  skillsSpotlightPhotos: [
+    {
+      id: 'photo-5',
+      url: '', // ex: '/photos/foto-5.jpg'
+      caption: { pt: 'Foto 05 - coloque sua imagem em /public/photos/', en: 'Photo 05 - add your image in /public/photos/' },
+      placeholderHint: '/public/photos/foto-5.jpg',
+    },
+    {
+      id: 'photo-6',
+      url: '', // ex: '/photos/foto-6.jpg'
+      caption: { pt: 'Foto 06 - coloque sua imagem em /public/photos/', en: 'Photo 06 - add your image in /public/photos/' },
+      placeholderHint: '/public/photos/foto-6.jpg',
+    },
+  ],
   sections: {
     projects: {
       index: '01',

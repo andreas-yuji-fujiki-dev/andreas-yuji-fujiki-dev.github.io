@@ -2,6 +2,7 @@ import { Code2, Database, Server, Compass, Terminal, Sparkles, ArrowRight } from
 import { LINUX_DISTROS, SKILL_GROUPS, UI_COPY } from '../data/portfolioData';
 import { Language } from '../types/portfolio';
 import { TechMarquee } from './TechMarquee';
+import { SpotlightPhotoPair } from './SpotlightPhotoPair';
 import './SkillsSection.scss';
 
 interface SkillsSectionProps {
@@ -117,6 +118,9 @@ export function SkillsSection({ lang }: SkillsSectionProps) {
             </div>
           </div>
         </div>
+
+        {/* 2 side-by-side spotlight photos after Technical Skills */}
+        <SpotlightPhotoPair photos={UI_COPY.skillsSpotlightPhotos} lang={lang} />
       </div>
     </section>
   );

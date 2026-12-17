@@ -77,8 +77,8 @@ export const UI_COPY = {
       label: { pt: 'Entre freelas, open source e produtos', en: 'Across client work, OSS & products' },
     },
     {
-      value: 'Fullstack · AI · Cloud',
-      valueEn: 'Fullstack · AI · Cloud',
+      value: 'Fullstack ·\nAI · Cloud',
+      valueEn: 'Fullstack ·\nAI · Cloud',
       label: {
         pt: 'Cloudflare, AWS, Azure, Microservices & AI',
         en: 'Cloudflare, AWS, Azure, Microservices & AI',

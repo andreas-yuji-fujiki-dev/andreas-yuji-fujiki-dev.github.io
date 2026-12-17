@@ -56,7 +56,7 @@
       font-family: $font-mono;
       font-size: 0.74rem;
       font-weight: 600;
-      color: $accent;
+      color: var(--edu-accent);
     }
   }
 }
@@ -70,7 +70,7 @@
   span {
     display: block;
     height: 100%;
-    background: $accent;
+    background: var(--edu-accent);
     border-radius: $radius-full;
   }
 }
@@ -115,11 +115,11 @@
   }
 
   &--current {
-    border-color: $accent-border;
-    background: $accent-soft;
+    border-color: var(--edu-border);
+    background: var(--edu-soft);
 
     .semester-node__num {
-      color: $accent;
+      color: var(--edu-accent);
     }
   }
 
@@ -195,9 +195,9 @@
   }
 
   &--current {
-    background: $accent-soft;
-    color: $accent;
-    border: 1px solid $accent-border;
+    background: var(--edu-soft);
+    color: var(--edu-accent);
+    border: 1px solid var(--edu-border);
   }
 
   &--upcoming {
@@ -222,7 +222,7 @@
     font-family: $font-mono;
     font-size: 0.72rem;
     font-weight: 600;
-    color: $accent;
+    color: var(--edu-accent);
   }
 }
 

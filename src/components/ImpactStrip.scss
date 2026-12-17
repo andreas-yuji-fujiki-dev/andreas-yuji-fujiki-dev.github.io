@@ -2,7 +2,7 @@
 @use '../styles/mixins' as *;
 
 .impact-strip {
-  padding-block: 1.25rem 4.75rem;
+  padding-block: 0 4rem;
 
   &__container {
     @include container;

@@ -73,13 +73,13 @@
     display: inline-flex;
     align-items: center;
     padding: 0.28rem 0.68rem;
-    background: #15803d;
+    background: var(--badge-bg);
     border: none;
     border-radius: 0;
     font-family: $font-mono;
     font-size: 0.69rem;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--badge-ink);
     white-space: nowrap;
     opacity: 1;
   }

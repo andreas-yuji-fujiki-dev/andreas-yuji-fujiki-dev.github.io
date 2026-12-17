@@ -1,0 +1,125 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.tech-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 2.4rem;
+  border: 1px solid $border-light;
+  border-radius: $radius-md;
+  background: $bg-surface;
+  padding: 1.15rem 0;
+  overflow: hidden;
+}
+
+.marquee-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  &__label {
+    @include mono-label;
+    flex-shrink: 0;
+    width: 132px;
+    padding-left: 1.15rem;
+    color: $ink-muted;
+    border-right: 1px solid $border-light;
+    padding-right: 0.75rem;
+    font-size: 0.66rem;
+
+    @media (max-width: 600px) {
+      display: none;
+    }
+  }
+}
+
+.marquee-viewport {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 5%,
+    black 95%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 5%,
+    black 95%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.55rem;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+
+  &--ai {
+    animation: marquee-left 28s linear infinite;
+  }
+
+  &--stack {
+    animation: marquee-right 38s linear infinite;
+  }
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: $radius-sm;
+  border: 1px solid $border-light;
+  background: $bg-subtle;
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: $ink-primary;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    border-color: $ink-primary;
+  }
+
+  &__icon {
+    color: $ink-muted;
+    flex-shrink: 0;
+  }
+
+  &--ai {
+    background: $bg-base;
+    border-color: $border-strong;
+
+    .marquee-item__icon {
+      color: $accent;
+    }
+  }
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}

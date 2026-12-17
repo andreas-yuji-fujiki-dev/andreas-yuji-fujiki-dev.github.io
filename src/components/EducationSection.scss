@@ -195,10 +195,10 @@
   }
 
   &--current {
-    background: transparent;
-    color: $ink-secondary;
+    background: #ffffff;
+    color: #111111;
     border: 1px solid $border-strong;
-    opacity: 0.75;
+    opacity: 0.78;
   }
 
   &--upcoming {

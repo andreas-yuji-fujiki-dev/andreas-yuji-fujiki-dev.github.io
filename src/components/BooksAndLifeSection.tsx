@@ -18,6 +18,7 @@ import {
   StrawHatSvg,
   WhaleTailSvg,
 } from './SubtleIcons';
+import { SpotlightPhotoPair } from './SpotlightPhotoPair';
 import './BooksAndLifeSection.scss';
 
 interface BooksAndLifeSectionProps {
@@ -128,6 +129,11 @@ export function BooksAndLifeSection({ lang }: BooksAndLifeSectionProps) {
               );
             })}
           </div>
+        </div>
+
+        {/* 2 side-by-side spotlight photos after Bookshelf */}
+        <div className="books-photos-wrap">
+          <SpotlightPhotoPair photos={UI_COPY.booksSpotlightPhotos} lang={lang} />
         </div>
 
         {/* Beyond the Terminal - Personal Interests & Long-Term Goal Bento */}

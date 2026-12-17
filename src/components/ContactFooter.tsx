@@ -205,7 +205,8 @@ export function ContactFooter({ lang }: ContactFooterProps) {
 
         <div className="footer-bottom">
           <p className="footer-bottom__copy">
-            © {new Date().getFullYear()} Andreas Yuji Fujiki ·{' '}
+            © {new Date().getFullYear()} Andreas Yuji Fujiki ·
+            <br />
             {lang === 'pt'
               ? 'Construído com React, TypeScript & SCSS.'
               : 'Built with React, TypeScript & SCSS.'}

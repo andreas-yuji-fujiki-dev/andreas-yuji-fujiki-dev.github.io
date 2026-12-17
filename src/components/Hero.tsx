@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
 import {
   ArrowRight,
   Download,
@@ -14,7 +14,11 @@ interface HeroProps {
   lang: Language;
 }
 
-type SpecTab = 'profile' | 'deliveries' | 'fetch';
+interface TermEntry {
+  id: number;
+  cmd: string;
+  lines: string[];
+}
 
 function getCurrentAge(year: number, month: number, day: number): number {
   const today = new Date();
@@ -26,14 +30,123 @@ function getCurrentAge(year: number, month: number, day: number): number {
   return age;
 }
 
+const QUICK_COMMANDS = ['help', 'stack', 'cloud', 'projects', 'clear'] as const;
+
 export function Hero({ lang }: HeroProps) {
-  const [activeTab, setActiveTab] = useState<SpecTab>('profile');
   const copy = UI_COPY.hero;
   const age = getCurrentAge(2007, 3, 15);
+  const inputRef = useRef<HTMLInputElement>(null);
+
   const eyebrowText =
     lang === 'pt'
       ? `ANDREAS YUJI FUJIKI · ${age} ANOS · SÃO PAULO, BR`
       : `ANDREAS YUJI FUJIKI · ${age} Y/O · SÃO PAULO, BR`;
+
+  const [input, setInput] = useState('');
+  const [history, setHistory] = useState<TermEntry[]>([
+    {
+      id: 1,
+      cmd: 'fastfetch --minimal',
+      lines: [
+        `user      andreas (${age}y · SP/BR)`,
+        'role      Fullstack Engineer · Product-driven',
+        'desktop   Omarchy Linux',
+        'homelab   Ubuntu Server (makkina.soul)',
+        'cloud     Cloudflare · AWS · Azure',
+        'ai        Claude · Antigravity · OCR',
+      ],
+    },
+  ]);
+
+  const runCommand = (rawCmd: string) => {
+    const cmd = rawCmd.trim().toLowerCase();
+    if (!cmd) return;
+
+    if (cmd === 'clear') {
+      setHistory([]);
+      return;
+    }
+
+    let lines: string[];
+
+    switch (cmd) {
+      case 'help':
+        lines =
+          lang === 'pt'
+            ? [
+                'comandos: whoami, stack, cloud, ai, projects, contact, clear',
+                'dica: clique nos atalhos abaixo ou digite qualquer comando.',
+              ]
+            : [
+                'commands: whoami, stack, cloud, ai, projects, contact, clear',
+                'tip: click any shortcut below or type a command.',
+              ];
+        break;
+      case 'whoami':
+        lines = [
+          `Andreas Yuji Fujiki (${age}y) - São Paulo, BR`,
+          lang === 'pt'
+            ? 'Codando desde os 11 · Eng. Software EAD (UNISA) · CLT/PJ'
+            : 'Coding since age 11 · B.Sc. Software Eng. (UNISA) · Full-time/Contract',
+        ];
+        break;
+      case 'stack':
+        lines = [
+          'frontend  TypeScript · React · React Native · Svelte · SCSS',
+          'backend   Node.js · NestJS · Express · Prisma · MariaDB · PHP',
+          'arch      Microservices · REST · Asaas Payments · Kanban',
+        ];
+        break;
+      case 'cloud':
+        lines = [
+          'providers Cloudflare · AWS · Azure',
+          'servers   Ubuntu Server · VPS · Self-Hosting',
+          'desktop   Mint -> Pop!_OS -> Ubuntu -> Arch -> Fedora -> MX -> Kubuntu -> Omarchy',
+        ];
+        break;
+      case 'ai':
+        lines = [
+          'tools     Claude · Antigravity · OCR & Vision',
+          lang === 'pt'
+            ? 'pratica   Engenharia de prompts · Revisão de código · Agentes no homelab'
+            : 'workflow  Prompt engineering · AI code review · Self-hosted agents',
+        ];
+        break;
+      case 'projects':
+        lines = [
+          '01 webswitch-browser  (web browser for devs)',
+          '02 makkina.soul       (self-hosted life OS + Claude + WhatsApp)',
+          '03 me-indica-la       (local services marketplace + billing)',
+          '04 omarchy-plugins    (storefront + keymap-picker OSS)',
+        ];
+        break;
+      case 'contact':
+        lines = [
+          `email     ${PROFILE_LINKS.email}`,
+          'whatsapp  +55 11 99235-1116',
+          'instagram @sun.developer',
+        ];
+        break;
+      case 'cat':
+      case 'meow':
+        lines = ['(=^･ω･^=)  meow.sh running smoothly on omarchy.'];
+        break;
+      default:
+        lines = [
+          lang === 'pt'
+            ? `zsh: comando não encontrado: ${cmd} (tente "help")`
+            : `zsh: command not found: ${cmd} (try "help")`,
+        ];
+    }
+
+    setHistory((prev) => [...prev.slice(-3), { id: Date.now(), cmd, lines }]);
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    runCommand(input);
+    setInput('');
+  };
 
   return (
     <section id="top" className="hero">
@@ -90,7 +203,7 @@ export function Hero({ lang }: HeroProps) {
           </div>
         </div>
 
-        {/* Clean Engineering Spec Sheet (no fake macOS dots or AI clichés) */}
+        {/* Real interactive minimal shell (Ghostty / Omarchy style) */}
         <div className="hero__visual">
           <div className="hero__visual-header">
             <span className="hero__status-pill">{copy.badge[lang]}</span>
@@ -99,154 +212,69 @@ export function Hero({ lang }: HeroProps) {
             <div className="spec-cat-perch" title="meow.sh">
               <BlackCatSvg className="spec-cat-svg" />
             </div>
-            <div className="spec-card">
-              <div className="spec-card__topbar">
-                <span className="spec-card__filename">andreas@omarchy</span>
-                <span className="spec-card__server-meta">
+
+            <div
+              className="shell-box"
+              onClick={() => inputRef.current?.focus()}
+            >
+              <div className="shell-box__bar">
+                <span className="shell-box__title">zsh · andreas@omarchy:~</span>
+                <span className="shell-box__server">
                   <ServerLedsSvg />
-                  <span>UBUNTU HOME SERVER</span>
+                  <span>ubuntu-server</span>
                 </span>
               </div>
 
-              <div className="spec-card__tabs" role="tablist">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'profile'}
-                  className={`spec-card__tab ${activeTab === 'profile' ? 'is-active' : ''}`}
-                  onClick={() => setActiveTab('profile')}
-                >
-                  <span>01 {lang === 'pt' ? 'Perfil' : 'Profile'}</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'deliveries'}
-                  className={`spec-card__tab ${activeTab === 'deliveries' ? 'is-active' : ''}`}
-                  onClick={() => setActiveTab('deliveries')}
-                >
-                  <span>02 {lang === 'pt' ? 'Entregas' : 'Track'}</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeTab === 'fetch'}
-                  className={`spec-card__tab ${activeTab === 'fetch' ? 'is-active' : ''}`}
-                  onClick={() => setActiveTab('fetch')}
-                >
-                  <span>03 fastfetch</span>
-                </button>
+              <div className="shell-box__output" aria-live="polite">
+                {history.map((entry) => (
+                  <div key={entry.id} className="shell-entry">
+                    <div className="shell-entry__cmd">
+                      <span className="shell-prompt">~</span>
+                      <span className="shell-arrow">❯</span>
+                      <span>{entry.cmd}</span>
+                    </div>
+                    <div className="shell-entry__lines">
+                      {entry.lines.map((line, i) => (
+                        <div key={i} className="shell-line">
+                          {line}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+
+                <form className="shell-input-row" onSubmit={handleSubmit}>
+                  <span className="shell-prompt">~</span>
+                  <span className="shell-arrow">❯</span>
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    className="shell-input"
+                    spellCheck={false}
+                    autoComplete="off"
+                    aria-label={lang === 'pt' ? 'Comando do terminal' : 'Terminal command'}
+                    placeholder={lang === 'pt' ? 'digite "help"...' : 'type "help"...'}
+                  />
+                </form>
               </div>
 
-              <div className="spec-card__body">
-                {activeTab === 'profile' && (
-                  <div className="spec-panel">
-                    <div className="spec-row">
-                      <span className="spec-row__key">role</span>
-                      <span className="spec-row__val">Fullstack & Product Engineer</span>
-                    </div>
-                    <div className="spec-row">
-                      <span className="spec-row__key">coding_since</span>
-                      <span className="spec-row__val">
-                        {lang === 'pt' ? '11 anos (8+ anos)' : 'Age 11 (8+ yrs)'}
-                      </span>
-                    </div>
-                    <div className="spec-row">
-                      <span className="spec-row__key">degree</span>
-                      <span className="spec-row__val">
-                        {lang === 'pt'
-                          ? 'Eng. Software EAD · UNISA'
-                          : 'Software Eng. · UNISA'}
-                      </span>
-                    </div>
-                    <div className="spec-row">
-                      <span className="spec-row__key">core_stack</span>
-                      <div className="spec-row__tags">
-                        <span>TypeScript</span>
-                        <span>React</span>
-                        <span>Node</span>
-                        <span>AI</span>
-                        <span>Cloud</span>
-                        <span>Linux</span>
-                      </div>
-                    </div>
-                    <div className="spec-row">
-                      <span className="spec-row__key">languages</span>
-                      <span className="spec-row__val">
-                        {lang === 'pt'
-                          ? 'PT-BR (Nativo) · EN (Interm.)'
-                          : 'PT-BR (Native) · EN (Interm.)'}
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {activeTab === 'deliveries' && (
-                  <div className="spec-panel spec-panel--proof">
-                    <div className="proof-item">
-                      <span className="proof-item__num">01</span>
-                      <div>
-                        <strong>60s → 1.5s</strong>
-                        <p>
-                          {lang === 'pt'
-                            ? 'Refatoração de legado reduzindo carregamento de >1min para 1-2s.'
-                            : 'Refactored legacy app cutting load time from >1min to 1-2s.'}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="proof-item">
-                      <span className="proof-item__num">02</span>
-                      <div>
-                        <strong>{lang === 'pt' ? 'Projeto B2B & PRs' : 'B2B Lead & PR Reviews'}</strong>
-                        <p>
-                          {lang === 'pt'
-                            ? 'Liderança técnica B2B, revisão de PRs, Kanban e entrevistas na eCatalogos.'
-                            : 'Spearheaded B2B project, PR reviews, Kanban & hiring at eCatalogos.'}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="proof-item">
-                      <span className="proof-item__num">03</span>
-                      <div>
-                        <strong>Cloud, AI & Microservices</strong>
-                        <p>
-                          {lang === 'pt'
-                            ? 'Cloudflare, AWS, Azure, microsserviços, Claude, OCR e plugins Linux.'
-                            : 'Cloudflare, AWS, Azure, microservices, Claude, OCR & Linux OSS.'}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {activeTab === 'fetch' && (
-                  <div className="spec-panel spec-panel--fetch">
-                    <div className="fetch-row">
-                      <span className="fetch-key">user</span>
-                      <span className="fetch-val">andreas ({age}y · SP/BR)</span>
-                    </div>
-                    <div className="fetch-row">
-                      <span className="fetch-key">desktop</span>
-                      <span className="fetch-val">Omarchy Linux</span>
-                    </div>
-                    <div className="fetch-row">
-                      <span className="fetch-key">homelab</span>
-                      <span className="fetch-val">Ubuntu Server (makkina.soul)</span>
-                    </div>
-                    <div className="fetch-row">
-                      <span className="fetch-key">cloud</span>
-                      <span className="fetch-val">Cloudflare · AWS · Azure</span>
-                    </div>
-                    <div className="fetch-row">
-                      <span className="fetch-key">ai_tools</span>
-                      <span className="fetch-val">Claude · Antigravity</span>
-                    </div>
-                    <div className="fetch-row">
-                      <span className="fetch-key">off_duty</span>
-                      <span className="fetch-val">MTG · One Piece · RE · Gym</span>
-                    </div>
-                  </div>
-                )}
+              <div className="shell-box__shortcuts">
+                {QUICK_COMMANDS.map((cmd) => (
+                  <button
+                    key={cmd}
+                    type="button"
+                    className="shell-shortcut"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      runCommand(cmd);
+                      inputRef.current?.focus();
+                    }}
+                  >
+                    {cmd}
+                  </button>
+                ))}
               </div>
             </div>
           </div>

@@ -1,0 +1,48 @@
+// Editorial Swiss-Tech Palette - Zero pastel gradients, crisp hairlines, high contrast
+$bg-base: var(--bg-base);
+$bg-surface: var(--bg-surface);
+$bg-subtle: var(--bg-subtle);
+$bg-elevated: var(--bg-elevated);
+$nav-bg: var(--nav-bg);
+
+$ink-primary: var(--ink-primary);
+$ink-secondary: var(--ink-secondary);
+$ink-muted: var(--ink-muted);
+$ink-subtle: var(--ink-subtle);
+$ink-inverse: var(--ink-inverse);
+
+$border-light: var(--border-light);
+$border-strong: var(--border-strong);
+$border-dark: var(--border-dark);
+
+$accent: var(--accent);
+$accent-hover: var(--accent-hover);
+$accent-soft: var(--accent-soft);
+$accent-border: var(--accent-border);
+
+$status-green: var(--status-green);
+$status-green-soft: var(--status-green-soft);
+$status-green-border: var(--status-green-border);
+
+// Typography - Product-grade geometric sans & mono (Geist + Geist Mono)
+$font-display: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+$font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+// Crisp radii (editorial product feel, not bubbly SaaS)
+$radius-sm: 3px;
+$radius-md: 5px;
+$radius-lg: 6px;
+$radius-full: 9999px;
+
+// Subtle structural shadows (almost flat)
+$shadow-sm: none;
+$shadow-md: var(--shadow-md);
+$shadow-lg: var(--shadow-lg);
+
+// Layout
+$container-max: 1120px;
+$nav-height: 62px;
+
+// Transitions
+$ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

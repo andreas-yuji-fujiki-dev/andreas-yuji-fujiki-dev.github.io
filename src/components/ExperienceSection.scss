@@ -1,0 +1,124 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid $border-light;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding-block: 2.5rem;
+  border-bottom: 1px solid $border-light;
+
+  &__rail {
+    display: none;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  &__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  &__period {
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: $accent;
+  }
+
+  &__type {
+    font-family: $font-mono;
+    font-size: 0.7rem;
+    color: $ink-muted;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: $font-mono;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: $ink-muted;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid $border-light;
+    border-radius: $radius-sm;
+    transition: color 0.15s ease, border-color 0.15s ease;
+
+    &:hover {
+      color: $ink-primary;
+      border-color: $ink-primary;
+    }
+  }
+
+  &__role {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  &__company {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: $ink-muted;
+  }
+
+  &__summary {
+    font-size: 0.95rem;
+    color: $ink-secondary;
+    line-height: 1.62;
+    max-width: 780px;
+  }
+
+  &__highlights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-block: 0.5rem;
+    padding: 0.85rem 0 0.85rem 1.25rem;
+    border-left: 1px solid $border-strong;
+    max-width: 780px;
+
+    li {
+      position: relative;
+      padding-left: 1.05rem;
+      font-size: 0.89rem;
+      color: $ink-secondary;
+      line-height: 1.55;
+
+      &::before {
+        content: '-';
+        position: absolute;
+        left: 0;
+        color: $accent;
+        font-family: $font-mono;
+      }
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.35rem;
+  }
+}

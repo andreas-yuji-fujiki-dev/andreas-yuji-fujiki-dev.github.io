@@ -158,6 +158,106 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
     foundations: { pt: 'Estudos & Extensão', en: 'Studies & Extension' },
   };
 
+  const renderCaseCard = (project: (typeof FEATURED_PROJECTS)[number], idx: number) => {
+    const isOpen = expandedIds.includes(project.id);
+    return (
+      <article
+        key={project.id}
+        className={`case-card ${isOpen ? 'is-expanded' : ''}`}
+      >
+        <div className="case-card__top">
+          <div className="case-card__meta">
+            <span className="case-card__num">0{idx + 1}</span>
+            <span className="case-card__cat">{project.category[lang]}</span>
+            <span className="case-card__year">{project.year}</span>
+          </div>
+          {project.badge && (
+            <span className="case-card__badge">{project.badge[lang]}</span>
+          )}
+        </div>
+
+        <h3 className="case-card__title">{project.title}</h3>
+        <p className="case-card__tagline">{project.tagline[lang]}</p>
+
+        {/* Always-visible image carousel */}
+        <ProjectCardCarousel
+          images={project.images}
+          projectTitle={project.title}
+          lang={lang}
+        />
+
+        <div className="case-card__stack">
+          {project.stack.map((tech) => (
+            <span key={tech} className="pill-tag">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {/* Descriptive texts appear below the carousel when expanded */}
+        {isOpen && (
+          <div className="case-card__details">
+            <div className="case-detail">
+              <span>{lang === 'pt' ? 'PROBLEMA' : 'PROBLEM'}</span>
+              <p>{project.problem[lang]}</p>
+            </div>
+            <div className="case-detail">
+              <span>{lang === 'pt' ? 'SOLUÇÃO & DECISÕES' : 'SOLUTION & ARCHITECTURE'}</span>
+              <p>{project.solution[lang]}</p>
+            </div>
+            <div className="case-detail">
+              <span>{lang === 'pt' ? 'RESULTADO' : 'OUTCOME'}</span>
+              <p>{project.impact[lang]}</p>
+            </div>
+          </div>
+        )}
+
+        <div className="case-card__footer">
+          <button
+            type="button"
+            className="case-card__toggle"
+            onClick={() => toggleProject(project.id)}
+          >
+            <Layers size={15} />
+            <span>
+              {isOpen
+                ? lang === 'pt'
+                  ? 'Ocultar detalhes'
+                  : 'Hide details'
+                : lang === 'pt'
+                  ? 'Ver detalhes'
+                  : 'View details'}
+            </span>
+            {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+          </button>
+
+          <div className="case-card__links">
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="case-card__ext"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight size={15} />
+            </a>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="case-card__ext"
+              >
+                <span>Repo 2</span>
+                <ArrowUpRight size={15} />
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  };
+
   return (
     <section id="projects" className="section projects">
       <div className="section-container">
@@ -167,106 +267,23 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
           <p className="section-header__subtitle">{section.subtitle[lang]}</p>
         </header>
 
-        <div className="featured-grid">
-          {FEATURED_PROJECTS.map((project, idx) => {
-            const isOpen = expandedIds.includes(project.id);
-            return (
-              <article
-                key={project.id}
-                className={`case-card ${isOpen ? 'is-expanded' : ''}`}
-              >
-                <div className="case-card__top">
-                  <div className="case-card__meta">
-                    <span className="case-card__num">0{idx + 1}</span>
-                    <span className="case-card__cat">{project.category[lang]}</span>
-                    <span className="case-card__year">{project.year}</span>
-                  </div>
-                  {project.badge && (
-                    <span className="case-card__badge">{project.badge[lang]}</span>
-                  )}
-                </div>
+        {/* Mobile linear order */}
+        <div className="featured-grid featured-grid--mobile">
+          {FEATURED_PROJECTS.map((project, idx) => renderCaseCard(project, idx))}
+        </div>
 
-                <h3 className="case-card__title">{project.title}</h3>
-                <p className="case-card__tagline">{project.tagline[lang]}</p>
-
-                {/* Always-visible image carousel */}
-                <ProjectCardCarousel
-                  images={project.images}
-                  projectTitle={project.title}
-                  lang={lang}
-                />
-
-                <div className="case-card__stack">
-                  {project.stack.map((tech) => (
-                    <span key={tech} className="pill-tag">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Descriptive texts appear below the carousel when expanded */}
-                {isOpen && (
-                  <div className="case-card__details">
-                    <div className="case-detail">
-                      <span>{lang === 'pt' ? 'PROBLEMA' : 'PROBLEM'}</span>
-                      <p>{project.problem[lang]}</p>
-                    </div>
-                    <div className="case-detail">
-                      <span>{lang === 'pt' ? 'SOLUÇÃO & DECISÕES' : 'SOLUTION & ARCHITECTURE'}</span>
-                      <p>{project.solution[lang]}</p>
-                    </div>
-                    <div className="case-detail">
-                      <span>{lang === 'pt' ? 'RESULTADO' : 'OUTCOME'}</span>
-                      <p>{project.impact[lang]}</p>
-                    </div>
-                  </div>
-                )}
-
-                <div className="case-card__footer">
-                  <button
-                    type="button"
-                    className="case-card__toggle"
-                    onClick={() => toggleProject(project.id)}
-                  >
-                    <Layers size={15} />
-                    <span>
-                      {isOpen
-                        ? lang === 'pt'
-                          ? 'Ocultar detalhes'
-                          : 'Hide details'
-                        : lang === 'pt'
-                          ? 'Ver detalhes'
-                          : 'View details'}
-                    </span>
-                    {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-                  </button>
-
-                  <div className="case-card__links">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="case-card__ext"
-                    >
-                      <span>GitHub</span>
-                      <ArrowUpRight size={15} />
-                    </a>
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="case-card__ext"
-                      >
-                        <span>Repo 2</span>
-                        <ArrowUpRight size={15} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+        {/* Desktop independent masonry columns (no empty row gaps when expanding) */}
+        <div className="featured-masonry">
+          <div className="featured-masonry__col">
+            {FEATURED_PROJECTS.map((project, idx) =>
+              idx % 2 === 0 ? renderCaseCard(project, idx) : null,
+            )}
+          </div>
+          <div className="featured-masonry__col">
+            {FEATURED_PROJECTS.map((project, idx) =>
+              idx % 2 === 1 ? renderCaseCard(project, idx) : null,
+            )}
+          </div>
         </div>
 
         {/* Layer 2: Collapsible Full Archive */}

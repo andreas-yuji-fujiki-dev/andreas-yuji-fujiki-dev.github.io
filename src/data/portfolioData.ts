@@ -177,6 +177,20 @@ export const UI_COPY = {
       placeholderHint: '/public/photos/foto-6.jpg',
     },
   ],
+  booksSpotlightPhotos: [
+    {
+      id: 'photo-7',
+      url: '', // ex: '/photos/foto-7.jpg'
+      caption: { pt: 'Foto 07 - coloque sua imagem em /public/photos/', en: 'Photo 07 - add your image in /public/photos/' },
+      placeholderHint: '/public/photos/foto-7.jpg',
+    },
+    {
+      id: 'photo-8',
+      url: '', // ex: '/photos/foto-8.jpg'
+      caption: { pt: 'Foto 08 - coloque sua imagem em /public/photos/', en: 'Photo 08 - add your image in /public/photos/' },
+      placeholderHint: '/public/photos/foto-8.jpg',
+    },
+  ],
   sections: {
     projects: {
       index: '01',

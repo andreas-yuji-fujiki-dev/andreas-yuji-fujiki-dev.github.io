@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { UI_COPY } from '../data/portfolioData';
 import { Language } from '../types/portfolio';
+import { SpotlightPhotoPair } from './SpotlightPhotoPair';
 import './ImpactStrip.scss';
 
 interface ImpactStripProps {
@@ -12,7 +13,6 @@ export function ImpactStrip({ lang }: ImpactStripProps) {
   const items = UI_COPY.testimonials;
   const total = items.length;
   const [startIndex, setStartIndex] = useState(0);
-  const [failedPhotos, setFailedPhotos] = useState<Record<string, boolean>>({});
 
   const goPrev = () => setStartIndex((prev) => (prev - 1 + total) % total);
   const goNext = () => setStartIndex((prev) => (prev + 1) % total);
@@ -81,33 +81,7 @@ export function ImpactStrip({ lang }: ImpactStripProps) {
         </div>
 
         {/* 2 side-by-side square-ish spotlight photos */}
-        <div className="spotlight-photos">
-          {UI_COPY.spotlightPhotos.map((photo) => {
-            const hasImg = Boolean(photo.url && !failedPhotos[photo.id]);
-            return (
-              <figure key={photo.id} className="spotlight-photo">
-                <div className="spotlight-photo__frame">
-                  {hasImg ? (
-                    <img
-                      src={photo.url}
-                      alt={photo.caption[lang]}
-                      className="spotlight-photo__img"
-                      onError={() =>
-                        setFailedPhotos((prev) => ({ ...prev, [photo.id]: true }))
-                      }
-                    />
-                  ) : (
-                    <div className="spotlight-photo__placeholder">
-                      <ImageIcon size={24} strokeWidth={1.5} />
-                      <span>{photo.caption[lang]}</span>
-                      <code>{photo.placeholderHint}</code>
-                    </div>
-                  )}
-                </div>
-              </figure>
-            );
-          })}
-        </div>
+        <SpotlightPhotoPair photos={UI_COPY.spotlightPhotos} lang={lang} />
       </div>
     </section>
   );

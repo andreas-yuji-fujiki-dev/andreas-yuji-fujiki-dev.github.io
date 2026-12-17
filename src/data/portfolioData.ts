@@ -149,6 +149,20 @@ export const UI_COPY = {
       placeholderHint: '/public/photos/foto-2.jpg',
     },
   ],
+  archiveSpotlightPhotos: [
+    {
+      id: 'photo-3',
+      url: '', // ex: '/photos/foto-3.jpg'
+      caption: { pt: 'Foto 03 - coloque sua imagem em /public/photos/', en: 'Photo 03 - add your image in /public/photos/' },
+      placeholderHint: '/public/photos/foto-3.jpg',
+    },
+    {
+      id: 'photo-4',
+      url: '', // ex: '/photos/foto-4.jpg'
+      caption: { pt: 'Foto 04 - coloque sua imagem em /public/photos/', en: 'Photo 04 - add your image in /public/photos/' },
+      placeholderHint: '/public/photos/foto-4.jpg',
+    },
+  ],
   sections: {
     projects: {
       index: '01',

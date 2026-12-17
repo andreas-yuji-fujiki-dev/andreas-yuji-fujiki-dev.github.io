@@ -13,6 +13,7 @@ import {
 import { ARCHIVE_PROJECTS, FEATURED_PROJECTS, UI_COPY } from '../data/portfolioData';
 import { ArchiveCategory, Language, ProjectImage } from '../types/portfolio';
 import { ImageLightbox, LightboxSlide } from './ImageLightbox';
+import { SpotlightPhotoPair } from './SpotlightPhotoPair';
 import './ProjectsSection.scss';
 
 interface ProjectsSectionProps {
@@ -357,6 +358,9 @@ export function ProjectsSection({ lang }: ProjectsSectionProps) {
             </div>
           )}
         </div>
+
+        {/* 2 side-by-side spotlight photos after Full Archive & Lab */}
+        <SpotlightPhotoPair photos={UI_COPY.archiveSpotlightPhotos} lang={lang} />
       </div>
     </section>
   );

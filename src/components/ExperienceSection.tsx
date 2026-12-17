@@ -9,7 +9,9 @@ interface ExperienceSectionProps {
 }
 
 export function ExperienceSection({ lang }: ExperienceSectionProps) {
-  const [openIds, setOpenIds] = useState<string[]>(['freelance-oss', 'ecatalogos']);
+  const [openIds, setOpenIds] = useState<string[]>(() =>
+    EXPERIENCE_TIMELINE.map((item) => item.id),
+  );
   const section = UI_COPY.sections.experience;
 
   const toggleItem = (id: string) => {

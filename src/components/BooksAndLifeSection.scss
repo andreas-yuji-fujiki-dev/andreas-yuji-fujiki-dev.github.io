@@ -2,7 +2,7 @@
 @use '../styles/mixins' as *;
 
 .bookshelf {
-  margin-bottom: 4.5rem;
+  margin-bottom: 2rem;
 
   &__toolbar {
     display: flex;
@@ -159,6 +159,10 @@
     border: 1px solid $border-light;
     background: transparent;
   }
+}
+
+.books-photos-wrap {
+  margin-bottom: 4rem;
 }
 
 .life-block {

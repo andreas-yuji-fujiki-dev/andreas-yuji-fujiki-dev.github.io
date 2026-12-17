@@ -21,6 +21,7 @@ export function Navbar({ lang, onChangeLang, theme, onChangeTheme }: NavbarProps
     { href: '#skills', label: UI_COPY.nav.skills[lang] },
     { href: '#education', label: UI_COPY.nav.education[lang] },
     { href: '#books', label: UI_COPY.nav.books[lang] },
+    { href: '#gallery', label: UI_COPY.nav.gallery[lang] },
     { href: '#contact', label: UI_COPY.nav.contact[lang] },
   ];
 

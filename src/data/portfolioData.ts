@@ -25,6 +25,7 @@ export const UI_COPY = {
     skills: { pt: 'Skills', en: 'Skills' },
     education: { pt: 'Formação', en: 'Education' },
     books: { pt: 'Livros & Vida', en: 'Books & Life' },
+    gallery: { pt: 'Galeria', en: 'Gallery' },
     contact: { pt: 'Contato', en: 'Contact' },
   },
   hero: {

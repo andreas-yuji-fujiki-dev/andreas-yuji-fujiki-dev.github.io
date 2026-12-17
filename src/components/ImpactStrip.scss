@@ -8,7 +8,7 @@
     @include container;
     display: flex;
     flex-direction: column;
-    gap: 2.75rem;
+    gap: 2.5rem;
   }
 
   &__metrics {
@@ -73,31 +73,93 @@
   }
 }
 
+.testimonials-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  &__label {
+    @include mono-label;
+    color: $ink-muted;
+  }
+
+  &__controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  &__btn {
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-sm;
+    border: 1px solid $border-light;
+    background: $bg-surface;
+    color: $ink-secondary;
+    display: grid;
+    place-items: center;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+      border-color: $ink-primary;
+      color: $ink-primary;
+      background: $bg-subtle;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+
+    @media (min-width: 860px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.25rem;
+    }
+  }
+}
+
 .testimonial-card {
-  padding: 0.35rem 0 0.35rem 1.5rem;
+  padding: 0.35rem 0 0.35rem 1.35rem;
   border-left: 2px solid $accent;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  justify-content: space-between;
+  gap: 0.95rem;
+  animation: testimonial-in 0.25s $ease-out;
 
-  &__icon {
+  &--second {
     display: none;
+
+    @media (min-width: 860px) {
+      display: flex;
+    }
+  }
+
+  &--placeholder {
+    border-left-color: $border-strong;
+    opacity: 0.62;
   }
 
   &__quote {
     font-family: $font-display;
-    font-size: clamp(1rem, 1.45vw, 1.16rem);
+    font-size: clamp(0.96rem, 1.3vw, 1.06rem);
     font-weight: 500;
     color: $ink-primary;
     line-height: 1.62;
-    max-width: 860px;
   }
 
   &__footer {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.25rem;
+    flex-direction: column;
+    gap: 0.2rem;
   }
 
   &__author {
@@ -108,6 +170,18 @@
 
   &__context {
     @include mono-label;
+    font-size: 0.66rem;
     color: $ink-muted;
+  }
+}
+
+@keyframes testimonial-in {
+  from {
+    opacity: 0.4;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }

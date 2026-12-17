@@ -85,20 +85,56 @@ export const UI_COPY = {
       },
     },
   ],
-  testimonial: {
-    quote: {
-      pt: 'Tive o prazer de atuar como desenvolvedor ao lado do Andreas e, durante o período em que trabalhamos juntos, ficou evidente seu talento para liderança. Ele é extremamente organizado, comprometido e demonstra uma verdadeira paixão pelo que faz.',
-      en: 'I had the pleasure of working alongside Andreas as a developer, and throughout our time together his talent for leadership was clear. He is extremely organized, committed, and shows genuine passion for what he builds.',
+  testimonials: [
+    {
+      id: 'jhony-freitas',
+      quote: {
+        pt: 'Tive o prazer de atuar como desenvolvedor ao lado do Andreas e, durante o período em que trabalhamos juntos, ficou evidente seu talento para liderança. Ele é extremamente organizado, comprometido e demonstra uma verdadeira paixão pelo que faz.',
+        en: 'I had the pleasure of working alongside Andreas as a developer, and throughout our time together his talent for leadership was clear. He is extremely organized, committed, and shows genuine passion for what he builds.',
+      },
+      author: {
+        pt: 'Jhony Freitas · Desenvolvedor & ex-colega de equipe',
+        en: 'Jhony Freitas · Software Developer & Former Teammate',
+      },
+      context: {
+        pt: 'Recomendação profissional · eCatalogos',
+        en: 'Peer endorsement · eCatalogos',
+      },
+      isPlaceholder: false,
     },
-    author: {
-      pt: 'Jhony Freitas · Desenvolvedor & ex-colega de equipe',
-      en: 'Jhony Freitas · Software Developer & Former Teammate',
+    {
+      id: 'recommendation-2',
+      quote: {
+        pt: '[Placeholder 02] Espaço reservado para uma segunda recomendação profissional - edite em UI_COPY.testimonials no arquivo src/data/portfolioData.ts.',
+        en: '[Placeholder 02] Reserved slot for a second professional endorsement - edit UI_COPY.testimonials in src/data/portfolioData.ts.',
+      },
+      author: {
+        pt: 'Nome da Pessoa · Cargo / Relação',
+        en: 'Person Name · Role / Relationship',
+      },
+      context: {
+        pt: 'Recomendação · Em breve',
+        en: 'Endorsement · Coming soon',
+      },
+      isPlaceholder: true,
     },
-    context: {
-      pt: 'Recomendação profissional · eCatalogos',
-      en: 'Peer endorsement · eCatalogos',
+    {
+      id: 'recommendation-3',
+      quote: {
+        pt: '[Placeholder 03] Espaço reservado para uma terceira recomendação profissional - edite em UI_COPY.testimonials no arquivo src/data/portfolioData.ts.',
+        en: '[Placeholder 03] Reserved slot for a third professional endorsement - edit UI_COPY.testimonials in src/data/portfolioData.ts.',
+      },
+      author: {
+        pt: 'Nome da Pessoa · Cargo / Relação',
+        en: 'Person Name · Role / Relationship',
+      },
+      context: {
+        pt: 'Recomendação · Em breve',
+        en: 'Endorsement · Coming soon',
+      },
+      isPlaceholder: true,
     },
-  },
+  ],
   sections: {
     projects: {
       index: '01',

@@ -56,16 +56,37 @@
   }
 
   &__link {
-    font-size: 0.875rem;
+    position: relative;
+    font-size: 0.86rem;
     font-weight: 500;
-    color: $ink-secondary;
-    padding: 0.45rem 0.8rem;
+    color: $ink-muted;
+    padding: 0.45rem 0.72rem;
     border-radius: $radius-sm;
-    transition: color 0.18s ease, background 0.18s ease;
+    transition: color 0.18s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0.72rem;
+      right: 0.72rem;
+      bottom: 2px;
+      height: 2px;
+      background: $accent;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.24s $ease-out;
+    }
 
     &:hover {
       color: $ink-primary;
-      background: $bg-subtle;
+    }
+
+    &.is-active {
+      color: $ink-primary;
+
+      &::after {
+        transform: scaleX(1);
+      }
     }
   }
 
@@ -108,7 +129,11 @@
     font-weight: 600;
     padding: 0.7rem 0.5rem;
     border-bottom: 1px solid $bg-subtle;
-    color: $ink-primary;
+    color: $ink-secondary;
+
+    &.is-active {
+      color: $accent;
+    }
 
     &:last-child {
       border-bottom: none;

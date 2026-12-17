@@ -4,10 +4,6 @@ import {
   Download,
   Github,
   Linkedin,
-  Terminal,
-  Cpu,
-  Layers,
-  CheckCircle2,
 } from 'lucide-react';
 import { PROFILE_LINKS, UI_COPY } from '../data/portfolioData';
 import { Language } from '../types/portfolio';
@@ -18,7 +14,7 @@ interface HeroProps {
   lang: Language;
 }
 
-type SpecTab = 'profile' | 'architecture' | 'terminal';
+type SpecTab = 'profile' | 'deliveries' | 'fetch';
 
 function getCurrentAge(year: number, month: number, day: number): number {
   const today = new Date();
@@ -94,7 +90,7 @@ export function Hero({ lang }: HeroProps) {
           </div>
         </div>
 
-        {/* Interactive Product Spec Card (Bold Tech Clean Art) */}
+        {/* Clean Engineering Spec Sheet (no fake macOS dots or AI clichés) */}
         <div className="hero__visual">
           <div className="hero__visual-header">
             <span className="hero__status-pill">{copy.badge[lang]}</span>
@@ -104,169 +100,155 @@ export function Hero({ lang }: HeroProps) {
               <BlackCatSvg className="spec-cat-svg" />
             </div>
             <div className="spec-card">
-            <div className="spec-card__topbar">
-              <div className="spec-card__dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
+              <div className="spec-card__topbar">
+                <span className="spec-card__filename">andreas@omarchy</span>
+                <span className="spec-card__server-meta">
+                  <ServerLedsSvg />
+                  <span>UBUNTU HOME SERVER</span>
+                </span>
               </div>
-              <span className="spec-card__filename">engineer.spec.ts</span>
-              <span className="spec-card__version">v2026.12</span>
-            </div>
 
-            <div className="spec-card__tabs" role="tablist">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'profile'}
-                className={`spec-card__tab ${activeTab === 'profile' ? 'is-active' : ''}`}
-                onClick={() => setActiveTab('profile')}
-              >
-                <Cpu size={14} />
-                <span>{lang === 'pt' ? 'Resumo' : 'Profile'}</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'architecture'}
-                className={`spec-card__tab ${activeTab === 'architecture' ? 'is-active' : ''}`}
-                onClick={() => setActiveTab('architecture')}
-              >
-                <Layers size={14} />
-                <span>{lang === 'pt' ? 'Destaques' : 'Proof'}</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'terminal'}
-                className={`spec-card__tab ${activeTab === 'terminal' ? 'is-active' : ''}`}
-                onClick={() => setActiveTab('terminal')}
-              >
-                <Terminal size={14} />
-                <span>Terminal</span>
-              </button>
-            </div>
+              <div className="spec-card__tabs" role="tablist">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'profile'}
+                  className={`spec-card__tab ${activeTab === 'profile' ? 'is-active' : ''}`}
+                  onClick={() => setActiveTab('profile')}
+                >
+                  <span>01 {lang === 'pt' ? 'Perfil' : 'Profile'}</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'deliveries'}
+                  className={`spec-card__tab ${activeTab === 'deliveries' ? 'is-active' : ''}`}
+                  onClick={() => setActiveTab('deliveries')}
+                >
+                  <span>02 {lang === 'pt' ? 'Entregas' : 'Track'}</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === 'fetch'}
+                  className={`spec-card__tab ${activeTab === 'fetch' ? 'is-active' : ''}`}
+                  onClick={() => setActiveTab('fetch')}
+                >
+                  <span>03 fastfetch</span>
+                </button>
+              </div>
 
-            <div className="spec-card__body">
-              {activeTab === 'profile' && (
-                <div className="spec-panel">
-                  <div className="spec-row">
-                    <span className="spec-row__key">role</span>
-                    <span className="spec-row__val">Fullstack & Product Engineer</span>
-                  </div>
-                  <div className="spec-row">
-                    <span className="spec-row__key">coding_since</span>
-                    <span className="spec-row__val">
-                      {lang === 'pt' ? '11 anos (8+ anos de prática)' : 'Age 11 (8+ yrs hands-on)'}
-                    </span>
-                  </div>
-                  <div className="spec-row">
-                    <span className="spec-row__key">degree</span>
-                    <span className="spec-row__val">
-                      {lang === 'pt'
-                        ? 'Eng. de Software · UNISA (2026–2029)'
-                        : 'Software Eng. · UNISA (2026–2029)'}
-                    </span>
-                  </div>
-                  <div className="spec-row">
-                    <span className="spec-row__key">core_stack</span>
-                    <div className="spec-row__tags">
-                      <span>TypeScript</span>
-                      <span>React</span>
-                      <span>Node</span>
-                      <span>AI</span>
-                      <span>Cloud</span>
-                      <span>Linux</span>
+              <div className="spec-card__body">
+                {activeTab === 'profile' && (
+                  <div className="spec-panel">
+                    <div className="spec-row">
+                      <span className="spec-row__key">role</span>
+                      <span className="spec-row__val">Fullstack & Product Engineer</span>
                     </div>
-                  </div>
-                  <div className="spec-row">
-                    <span className="spec-row__key">languages</span>
-                    <span className="spec-row__val">
-                      {lang === 'pt'
-                        ? 'PT-BR (Nativo) · EN (Intermediário)'
-                        : 'PT-BR (Native) · EN (Intermediate)'}
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'architecture' && (
-                <div className="spec-panel spec-panel--proof">
-                  <div className="proof-item">
-                    <CheckCircle2 size={16} className="proof-item__icon" />
-                    <div>
-                      <strong>{lang === 'pt' ? 'Performance 30x+' : '30x+ Performance'}</strong>
-                      <p>
+                    <div className="spec-row">
+                      <span className="spec-row__key">coding_since</span>
+                      <span className="spec-row__val">
+                        {lang === 'pt' ? '11 anos (8+ anos)' : 'Age 11 (8+ yrs)'}
+                      </span>
+                    </div>
+                    <div className="spec-row">
+                      <span className="spec-row__key">degree</span>
+                      <span className="spec-row__val">
                         {lang === 'pt'
-                          ? 'Refatoração de legado de >1min para 1–2s de carregamento.'
-                          : 'Refactored legacy app from >1min down to 1–2s load time.'}
-                      </p>
+                          ? 'Eng. Software EAD · UNISA'
+                          : 'Software Eng. · UNISA'}
+                      </span>
                     </div>
-                  </div>
-                  <div className="proof-item">
-                    <CheckCircle2 size={16} className="proof-item__icon" />
-                    <div>
-                      <strong>{lang === 'pt' ? 'Liderança & Processo' : 'Leadership & Process'}</strong>
-                      <p>
+                    <div className="spec-row">
+                      <span className="spec-row__key">core_stack</span>
+                      <div className="spec-row__tags">
+                        <span>TypeScript</span>
+                        <span>React</span>
+                        <span>Node</span>
+                        <span>AI</span>
+                        <span>Cloud</span>
+                        <span>Linux</span>
+                      </div>
+                    </div>
+                    <div className="spec-row">
+                      <span className="spec-row__key">languages</span>
+                      <span className="spec-row__val">
                         {lang === 'pt'
-                          ? 'Kanban implantado, testes técnicos criados e entrevistas conduzidas.'
-                          : 'Introduced Kanban, authored hiring tests, interviewed devs.'}
-                      </p>
+                          ? 'PT-BR (Nativo) · EN (Interm.)'
+                          : 'PT-BR (Native) · EN (Interm.)'}
+                      </span>
                     </div>
                   </div>
-                  <div className="proof-item">
-                    <CheckCircle2 size={16} className="proof-item__icon" />
-                    <div>
-                      <strong>{lang === 'pt' ? 'AI, Cloud & Microservices' : 'AI, Cloud & Microservices'}</strong>
-                      <p>
-                        {lang === 'pt'
-                          ? 'Cloudflare, AWS, Azure, microsserviços, Claude, OCR e servidores Linux.'
-                          : 'Cloudflare, AWS, Azure, microservices, Claude, OCR & Linux servers.'}
-                      </p>
+                )}
+
+                {activeTab === 'deliveries' && (
+                  <div className="spec-panel spec-panel--proof">
+                    <div className="proof-item">
+                      <span className="proof-item__num">01</span>
+                      <div>
+                        <strong>60s → 1.5s</strong>
+                        <p>
+                          {lang === 'pt'
+                            ? 'Refatoração de legado reduzindo carregamento de >1min para 1-2s.'
+                            : 'Refactored legacy app cutting load time from >1min to 1-2s.'}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="proof-item">
+                      <span className="proof-item__num">02</span>
+                      <div>
+                        <strong>{lang === 'pt' ? 'Projeto B2B & PRs' : 'B2B Lead & PR Reviews'}</strong>
+                        <p>
+                          {lang === 'pt'
+                            ? 'Liderança técnica B2B, revisão de PRs, Kanban e entrevistas na eCatalogos.'
+                            : 'Spearheaded B2B project, PR reviews, Kanban & hiring at eCatalogos.'}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="proof-item">
+                      <span className="proof-item__num">03</span>
+                      <div>
+                        <strong>Cloud, AI & Microservices</strong>
+                        <p>
+                          {lang === 'pt'
+                            ? 'Cloudflare, AWS, Azure, microsserviços, Claude, OCR e plugins Linux.'
+                            : 'Cloudflare, AWS, Azure, microservices, Claude, OCR & Linux OSS.'}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {activeTab === 'terminal' && (
-                <div className="spec-panel spec-panel--terminal">
-                  <div className="term-line">
-                    <span className="term-prompt">$</span> whoami
+                {activeTab === 'fetch' && (
+                  <div className="spec-panel spec-panel--fetch">
+                    <div className="fetch-row">
+                      <span className="fetch-key">user</span>
+                      <span className="fetch-val">andreas ({age}y · SP/BR)</span>
+                    </div>
+                    <div className="fetch-row">
+                      <span className="fetch-key">desktop</span>
+                      <span className="fetch-val">Omarchy Linux</span>
+                    </div>
+                    <div className="fetch-row">
+                      <span className="fetch-key">homelab</span>
+                      <span className="fetch-val">Ubuntu Server (makkina.soul)</span>
+                    </div>
+                    <div className="fetch-row">
+                      <span className="fetch-key">cloud</span>
+                      <span className="fetch-val">Cloudflare · AWS · Azure</span>
+                    </div>
+                    <div className="fetch-row">
+                      <span className="fetch-key">ai_tools</span>
+                      <span className="fetch-val">Claude · Antigravity</span>
+                    </div>
+                    <div className="fetch-row">
+                      <span className="fetch-key">off_duty</span>
+                      <span className="fetch-val">MTG · One Piece · RE · Gym</span>
+                    </div>
                   </div>
-                  <div className="term-out">andreas-yuji-fujiki ({age}y · SP/BR)</div>
-
-                  <div className="term-line">
-                    <span className="term-prompt">$</span> cat ./mindset.txt
-                  </div>
-                  <div className="term-out">
-                    {lang === 'pt'
-                      ? 'Código limpo + visão de produto + zero medo de legado.'
-                      : 'Clean code + product vision + fearless with legacy.'}
-                  </div>
-
-                  <div className="term-line">
-                    <span className="term-prompt">$</span> ls ./flagships
-                  </div>
-                  <div className="term-out term-out--accent">
-                    webswitch-browser/ makkina.soul/ me-indica-la/ omarchy-plugins/
-                  </div>
-
-                  <div className="term-line">
-                    <span className="term-prompt">$</span>{' '}
-                    <span className="term-cursor" aria-hidden="true" />
-                  </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
-
-            <div className="spec-card__footer">
-              <span className="spec-card__server-meta">
-                <ServerLedsSvg />
-                <span>OMARCHY DESKTOP · UBUNTU SERVER</span>
-              </span>
-              <span className="spec-card__ready">● READY TO SHIP</span>
-            </div>
-          </div>
           </div>
         </div>
       </div>

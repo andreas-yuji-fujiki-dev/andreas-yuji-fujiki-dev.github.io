@@ -1,11 +1,13 @@
 @use '../styles/variables' as *;
 @use '../styles/mixins' as *;
 
+$project-gap: 1.5rem;
+
 .featured-grid--mobile {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
-  margin-bottom: 3.25rem;
+  gap: $project-gap;
+  margin-bottom: $project-gap;
 
   @media (min-width: 860px) {
     display: none;
@@ -19,14 +21,14 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 1.75rem;
-    margin-bottom: 3.25rem;
+    gap: $project-gap;
+    margin-bottom: $project-gap;
   }
 
   &__col {
     display: flex;
     flex-direction: column;
-    gap: 1.75rem;
+    gap: $project-gap;
   }
 }
 
@@ -107,7 +109,6 @@
     background: $bg-elevated;
     border: 1px solid $border-light;
     border-radius: $radius-sm;
-    margin-top: 0.25rem;
   }
 
   &__footer {

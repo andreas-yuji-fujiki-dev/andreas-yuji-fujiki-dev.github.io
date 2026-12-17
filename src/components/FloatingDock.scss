@@ -1,0 +1,82 @@
+@use '../styles/variables' as *;
+
+.floating-dock {
+  display: none;
+
+  @media (min-width: 1024px) {
+    position: fixed;
+    right: 1.25rem;
+    top: 50%;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    background: $bg-surface;
+    border: 1px solid $border-strong;
+    border-radius: $radius-sm;
+    box-shadow: $shadow-md;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(14px, -50%);
+    transition: opacity 0.24s $ease-out, transform 0.24s $ease-out;
+
+    &.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(0, -50%);
+    }
+  }
+
+  &__btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    color: $ink-secondary;
+    border-bottom: 1px solid $border-light;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: $bg-subtle;
+      color: $ink-primary;
+    }
+
+    &--primary {
+      background: $ink-primary;
+      color: $ink-inverse;
+
+      &:hover {
+        background: $accent;
+        color: #ffffff;
+      }
+    }
+
+    // Editorial left tooltip on hover
+    &::before {
+      content: attr(data-tooltip);
+      position: absolute;
+      right: calc(100% + 10px);
+      top: 50%;
+      transform: translate(4px, -50%);
+      padding: 0.28rem 0.58rem;
+      background: #000000;
+      color: #ffffff;
+      font-family: $font-mono;
+      font-size: 0.68rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    &:hover::before {
+      opacity: 1;
+      transform: translate(0, -50%);
+    }
+  }
+}

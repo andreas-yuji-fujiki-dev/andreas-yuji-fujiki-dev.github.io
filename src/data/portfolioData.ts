@@ -14,7 +14,7 @@ export const PROFILE_LINKS = {
   github: 'https://github.com/andreas-yuji-fujiki-dev',
   linkedin: 'https://www.linkedin.com/in/andreas-yuji-fujiki/',
   email: 'contato@andreasyuji.dev',
-  whatsappNumber: '5511999999999', // Substitua pelo seu número real (DDI + DDD + Número)
+  whatsappNumber: '5511992351116',
   cvUrl: '/cv-andreas-yuji-fujiki.pdf', // Coloque seu PDF em /public/cv-andreas-yuji-fujiki.pdf
 };
 

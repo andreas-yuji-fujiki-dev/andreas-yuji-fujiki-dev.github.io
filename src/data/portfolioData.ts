@@ -13,7 +13,7 @@ import {
 export const PROFILE_LINKS = {
   github: 'https://github.com/andreas-yuji-fujiki-dev',
   linkedin: 'https://www.linkedin.com/in/andreas-yuji-fujiki/',
-  email: 'contato@andreasyuji.dev',
+  email: 'andreaspinheirocontato@gmail.com',
   whatsappNumber: '5511992351116',
   cvUrl: '/cv-andreas-yuji-fujiki.pdf', // Coloque seu PDF em /public/cv-andreas-yuji-fujiki.pdf
 };

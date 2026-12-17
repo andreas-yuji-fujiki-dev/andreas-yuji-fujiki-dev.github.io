@@ -57,29 +57,31 @@
   &__objective {
     border-left: 2px solid $ink-primary;
     padding: 0.25rem 0 0.25rem 1.2rem;
-    margin-bottom: 0.85rem;
+    margin-bottom: 2.2rem;
     max-width: 560px;
   }
 
-  &__status-row {
+  &__visual-header {
     display: flex;
-    justify-content: flex-end;
-    max-width: 560px;
-    margin-bottom: 2rem;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
   }
 
   &__status-pill {
     display: inline-flex;
     align-items: center;
-    padding: 0.26rem 0.65rem;
+    padding: 0.28rem 0.68rem;
     background: #000000;
     border: none;
     border-radius: 0;
     font-family: $font-mono;
-    font-size: 0.68rem;
+    font-size: 0.69rem;
     font-weight: 500;
     color: #ffffff;
     white-space: nowrap;
+    opacity: 1;
   }
 
   &__objective-label {
@@ -129,23 +131,21 @@
   }
   &__visual {
     position: relative;
-    margin-top: 1.4rem;
 
     @media (min-width: 980px) {
       position: sticky;
-      top: calc(#{$nav-height} + 2.1rem);
-      margin-top: 1.35rem;
+      top: calc(#{$nav-height} + 1.5rem);
     }
   }
 }
 
 .spec-cat-perch {
-  position: absolute;
-  top: -23px;
-  right: 22px;
+  position: relative;
+  margin-bottom: -9px;
+  margin-right: 14px;
   z-index: 2;
   color: $ink-primary;
-  opacity: 0.88;
+  opacity: 0.85;
   transition: transform 0.25s $ease-out, opacity 0.2s ease;
 
   &:hover {
@@ -178,6 +178,13 @@
   box-shadow: $shadow-lg;
   overflow: hidden;
   position: relative;
+  opacity: 0.76;
+  transition: opacity 0.25s $ease-out, border-color 0.25s $ease-out;
+
+  &:hover,
+  &:focus-within {
+    opacity: 1;
+  }
 
   &__topbar {
     display: flex;

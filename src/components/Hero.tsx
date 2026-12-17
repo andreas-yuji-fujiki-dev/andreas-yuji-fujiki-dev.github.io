@@ -58,10 +58,6 @@ export function Hero({ lang }: HeroProps) {
             <p className="hero__objective-text">{copy.objectiveText[lang]}</p>
           </div>
 
-          <div className="hero__status-row">
-            <span className="hero__status-pill">{copy.badge[lang]}</span>
-          </div>
-
           <div className="hero__actions">
             <a href={PROFILE_LINKS.cvUrl} download className="btn btn--primary">
               <Download size={16} />
@@ -100,8 +96,11 @@ export function Hero({ lang }: HeroProps) {
 
         {/* Interactive Product Spec Card (Bold Tech Clean Art) */}
         <div className="hero__visual">
-          <div className="spec-cat-perch" title="meow.sh">
-            <BlackCatSvg className="spec-cat-svg" />
+          <div className="hero__visual-header">
+            <span className="hero__status-pill">{copy.badge[lang]}</span>
+            <div className="spec-cat-perch" title="meow.sh">
+              <BlackCatSvg className="spec-cat-svg" />
+            </div>
           </div>
           <div className="spec-card">
             <div className="spec-card__topbar">

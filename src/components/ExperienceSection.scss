@@ -76,10 +76,10 @@
   }
 
   &__company {
-    font-size: 0.95rem;
+    font-family: $font-mono;
+    font-size: 0.82rem;
     font-weight: 600;
-    color: $ink-primary;
-    opacity: 0.92;
+    color: var(--edu-accent);
   }
 
   &__summary {

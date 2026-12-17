@@ -60,6 +60,29 @@
   }
 }
 
+.carousel-maximize {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-sm;
+  background: $nav-bg;
+  backdrop-filter: blur(8px);
+  border: 1px solid $border-strong;
+  color: $ink-primary;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: $ink-primary;
+    border-color: $ink-primary;
+    color: $ink-inverse;
+  }
+}
+
 .carousel-nav-overlay {
   position: absolute;
   inset-inline: 1rem;

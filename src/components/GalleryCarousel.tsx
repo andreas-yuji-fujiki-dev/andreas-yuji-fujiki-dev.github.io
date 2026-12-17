@@ -1,7 +1,8 @@
 import { KeyboardEvent, useState } from 'react';
-import { ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Image as ImageIcon, Maximize2 } from 'lucide-react';
 import { GALLERY_SLIDES, UI_COPY } from '../data/portfolioData';
 import { Language } from '../types/portfolio';
+import { ImageLightbox, LightboxSlide } from './ImageLightbox';
 import './GalleryCarousel.scss';
 
 interface GalleryCarouselProps {
@@ -11,10 +12,20 @@ interface GalleryCarouselProps {
 export function GalleryCarousel({ lang }: GalleryCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [isMaximized, setIsMaximized] = useState(false);
 
   const section = UI_COPY.sections.gallery;
   const total = GALLERY_SLIDES.length;
   const current = GALLERY_SLIDES[currentIndex];
+
+  const lightboxSlides: LightboxSlide[] = GALLERY_SLIDES.map((s) => ({
+    id: s.id,
+    url: s.imageUrl,
+    tag: s.tag[lang],
+    title: s.title[lang],
+    caption: s.caption[lang],
+    placeholderHint: s.placeholderHint,
+  }));
 
   const goPrev = () => {
     setCurrentIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
@@ -73,6 +84,16 @@ export function GalleryCarousel({ lang }: GalleryCarouselProps) {
               </div>
             )}
 
+            <button
+              type="button"
+              className="carousel-maximize"
+              onClick={() => setIsMaximized(true)}
+              aria-label={lang === 'pt' ? 'Maximizar galeria' : 'Maximize gallery'}
+              title={lang === 'pt' ? 'Maximizar' : 'Maximize'}
+            >
+              <Maximize2 size={15} />
+            </button>
+
             <div className="carousel-nav-overlay">
               <button
                 type="button"
@@ -123,6 +144,16 @@ export function GalleryCarousel({ lang }: GalleryCarouselProps) {
           </div>
         </div>
       </div>
+
+      {isMaximized && (
+        <ImageLightbox
+          slides={lightboxSlides}
+          activeIndex={currentIndex}
+          lang={lang}
+          onChangeIndex={setCurrentIndex}
+          onClose={() => setIsMaximized(false)}
+        />
+      )}
     </section>
   );
 }

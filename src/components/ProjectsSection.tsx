@@ -8,9 +8,11 @@ import {
   FolderGit2,
   Image as ImageIcon,
   Layers,
+  Maximize2,
 } from 'lucide-react';
 import { ARCHIVE_PROJECTS, FEATURED_PROJECTS, UI_COPY } from '../data/portfolioData';
 import { ArchiveCategory, Language, ProjectImage } from '../types/portfolio';
+import { ImageLightbox, LightboxSlide } from './ImageLightbox';
 import './ProjectsSection.scss';
 
 interface ProjectsSectionProps {
@@ -28,6 +30,7 @@ interface ProjectCardCarouselProps {
 function ProjectCardCarousel({ images, projectTitle, lang }: ProjectCardCarouselProps) {
   const [idx, setIdx] = useState(0);
   const [failed, setFailed] = useState<Record<string, boolean>>({});
+  const [isMaximized, setIsMaximized] = useState(false);
 
   if (!images.length) return null;
 
@@ -37,65 +40,95 @@ function ProjectCardCarousel({ images, projectTitle, lang }: ProjectCardCarousel
   const goPrev = () => setIdx((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   const goNext = () => setIdx((prev) => (prev === images.length - 1 ? 0 : prev + 1));
 
+  const lightboxSlides: LightboxSlide[] = images.map((img) => ({
+    id: img.id,
+    url: img.url,
+    tag: projectTitle,
+    title: img.caption[lang],
+    placeholderHint: img.placeholderHint,
+  }));
+
   return (
-    <div className="project-carousel" aria-label={`Imagens de ${projectTitle}`}>
-      <div className="project-carousel__stage">
-        {hasValidImg ? (
-          <img
-            src={current.url}
-            alt={current.caption[lang]}
-            className="project-carousel__img"
-            onError={() => setFailed((prev) => ({ ...prev, [current.id]: true }))}
-          />
-        ) : (
-          <div className="project-carousel__placeholder">
-            <ImageIcon size={20} strokeWidth={1.5} />
-            <span className="project-carousel__caption">{current.caption[lang]}</span>
-            <code className="project-carousel__hint">{current.placeholderHint}</code>
-          </div>
-        )}
+    <>
+      <div className="project-carousel" aria-label={`Imagens de ${projectTitle}`}>
+        <div className="project-carousel__stage">
+          {hasValidImg ? (
+            <img
+              src={current.url}
+              alt={current.caption[lang]}
+              className="project-carousel__img"
+              onError={() => setFailed((prev) => ({ ...prev, [current.id]: true }))}
+            />
+          ) : (
+            <div className="project-carousel__placeholder">
+              <ImageIcon size={20} strokeWidth={1.5} />
+              <span className="project-carousel__caption">{current.caption[lang]}</span>
+              <code className="project-carousel__hint">{current.placeholderHint}</code>
+            </div>
+          )}
 
-        {images.length > 1 && (
-          <div className="project-carousel__controls">
-            <button
-              type="button"
-              className="project-carousel__arrow"
-              onClick={goPrev}
-              aria-label={lang === 'pt' ? 'Imagem anterior' : 'Previous image'}
-            >
-              <ChevronLeft size={15} />
-            </button>
-            <button
-              type="button"
-              className="project-carousel__arrow"
-              onClick={goNext}
-              aria-label={lang === 'pt' ? 'Próxima imagem' : 'Next image'}
-            >
-              <ChevronRight size={15} />
-            </button>
-          </div>
-        )}
-      </div>
+          <button
+            type="button"
+            className="project-carousel__maximize"
+            onClick={() => setIsMaximized(true)}
+            aria-label={lang === 'pt' ? 'Maximizar imagens' : 'Maximize images'}
+            title={lang === 'pt' ? 'Maximizar' : 'Maximize'}
+          >
+            <Maximize2 size={14} />
+          </button>
 
-      <div className="project-carousel__bar">
-        <span className="project-carousel__bar-caption">{current.caption[lang]}</span>
-        {images.length > 1 && (
-          <div className="project-carousel__dots" role="tablist">
-            {images.map((img, i) => (
+          {images.length > 1 && (
+            <div className="project-carousel__controls">
               <button
-                key={img.id}
                 type="button"
-                role="tab"
-                aria-selected={i === idx}
-                aria-label={`${i + 1} / ${images.length}`}
-                className={`project-carousel__dot ${i === idx ? 'is-active' : ''}`}
-                onClick={() => setIdx(i)}
-              />
-            ))}
-          </div>
-        )}
+                className="project-carousel__arrow"
+                onClick={goPrev}
+                aria-label={lang === 'pt' ? 'Imagem anterior' : 'Previous image'}
+              >
+                <ChevronLeft size={15} />
+              </button>
+              <button
+                type="button"
+                className="project-carousel__arrow"
+                onClick={goNext}
+                aria-label={lang === 'pt' ? 'Próxima imagem' : 'Next image'}
+              >
+                <ChevronRight size={15} />
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="project-carousel__bar">
+          <span className="project-carousel__bar-caption">{current.caption[lang]}</span>
+          {images.length > 1 && (
+            <div className="project-carousel__dots" role="tablist">
+              {images.map((img, i) => (
+                <button
+                  key={img.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === idx}
+                  aria-label={`${i + 1} / ${images.length}`}
+                  className={`project-carousel__dot ${i === idx ? 'is-active' : ''}`}
+                  onClick={() => setIdx(i)}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+
+      {isMaximized && (
+        <ImageLightbox
+          slides={lightboxSlides}
+          activeIndex={idx}
+          lang={lang}
+          onChangeIndex={setIdx}
+          onClose={() => setIsMaximized(false)}
+        />
+      )}
+    </>
   );
 }
 

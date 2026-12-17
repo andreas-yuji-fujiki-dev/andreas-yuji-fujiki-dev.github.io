@@ -1,0 +1,228 @@
+@use '../styles/variables' as *;
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(9, 9, 11, 0.92);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: lightbox-fade 0.18s $ease-out;
+
+  @media (min-width: 768px) {
+    padding: 2rem;
+  }
+}
+
+.lightbox-shell {
+  width: 100%;
+  max-width: 1180px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: #111114;
+  border: 1px solid #2c2c34;
+  border-radius: $radius-md;
+  overflow: hidden;
+  color: #f5f5f7;
+}
+
+.lightbox-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid #24242b;
+  background: #15151a;
+
+  &__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+}
+
+.lightbox-counter {
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ff6b35;
+}
+
+.lightbox-tag {
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+
+.lightbox-close {
+  width: 34px;
+  height: 34px;
+  border-radius: $radius-sm;
+  border: 1px solid #32323c;
+  background: #1b1b21;
+  color: #f5f5f7;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background: #ff6b35;
+    border-color: #ff6b35;
+    color: #ffffff;
+  }
+}
+
+.lightbox-stage {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+  max-height: 70vh;
+  background: #09090b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  &__img {
+    max-width: 100%;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.lightbox-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: #8e8e98;
+
+  strong {
+    font-family: $font-display;
+    font-size: 1.05rem;
+    color: #e4e4e7;
+  }
+
+  code {
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    padding: 0.32rem 0.7rem;
+    border-radius: $radius-sm;
+    background: #16161b;
+    border: 1px solid #2b2b34;
+    color: #a1a1aa;
+  }
+}
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: $radius-sm;
+  background: rgba(17, 17, 20, 0.85);
+  border: 1px solid #3a3a45;
+  color: #f5f5f7;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background: #f5f5f7;
+    border-color: #f5f5f7;
+    color: #09090b;
+  }
+
+  &--prev {
+    left: 1rem;
+  }
+
+  &--next {
+    right: 1rem;
+  }
+}
+
+.lightbox-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid #24242b;
+  background: #15151a;
+
+  @media (min-width: 720px) {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+
+    h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f5f5f7;
+    }
+
+    p {
+      font-size: 0.85rem;
+      color: #b4b4be;
+      line-height: 1.5;
+    }
+  }
+}
+
+.lightbox-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.lightbox-dot {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.55rem;
+  border-radius: $radius-sm;
+  border: 1px solid #32323c;
+  color: #a1a1aa;
+  background: transparent;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: #f5f5f7;
+    color: #f5f5f7;
+  }
+
+  &.is-active {
+    background: #f5f5f7;
+    border-color: #f5f5f7;
+    color: #09090b;
+  }
+}
+
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

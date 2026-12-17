@@ -135,7 +135,7 @@ function ProjectCardCarousel({ images, projectTitle, lang }: ProjectCardCarousel
 export function ProjectsSection({ lang }: ProjectsSectionProps) {
   const [expandedIds, setExpandedIds] = useState<string[]>([]);
   const [archiveFilter, setArchiveFilter] = useState<FilterOption>('all');
-  const [showArchive, setShowArchive] = useState(false);
+  const [showArchive, setShowArchive] = useState(true);
 
   const toggleProject = (id: string) => {
     setExpandedIds((prev) =>

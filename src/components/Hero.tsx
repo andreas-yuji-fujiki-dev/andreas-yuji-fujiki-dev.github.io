@@ -1,9 +1,13 @@
-import { FormEvent, useRef, useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowRight,
   Download,
   Github,
   Linkedin,
+  Terminal,
+  Cpu,
+  Layers,
+  CheckCircle2,
 } from 'lucide-react';
 import { PROFILE_LINKS, UI_COPY } from '../data/portfolioData';
 import { Language } from '../types/portfolio';
@@ -14,11 +18,7 @@ interface HeroProps {
   lang: Language;
 }
 
-interface TermEntry {
-  id: number;
-  cmd: string;
-  lines: string[];
-}
+type SpecTab = 'profile' | 'architecture' | 'terminal';
 
 function getCurrentAge(year: number, month: number, day: number): number {
   const today = new Date();
@@ -30,123 +30,14 @@ function getCurrentAge(year: number, month: number, day: number): number {
   return age;
 }
 
-const QUICK_COMMANDS = ['help', 'stack', 'cloud', 'projects', 'clear'] as const;
-
 export function Hero({ lang }: HeroProps) {
+  const [activeTab, setActiveTab] = useState<SpecTab>('profile');
   const copy = UI_COPY.hero;
   const age = getCurrentAge(2007, 3, 15);
-  const inputRef = useRef<HTMLInputElement>(null);
-
   const eyebrowText =
     lang === 'pt'
       ? `ANDREAS YUJI FUJIKI · ${age} ANOS · SÃO PAULO, BR`
       : `ANDREAS YUJI FUJIKI · ${age} Y/O · SÃO PAULO, BR`;
-
-  const [input, setInput] = useState('');
-  const [history, setHistory] = useState<TermEntry[]>([
-    {
-      id: 1,
-      cmd: 'fastfetch --minimal',
-      lines: [
-        `user      andreas (${age}y · SP/BR)`,
-        'role      Fullstack Engineer · Product-driven',
-        'desktop   Omarchy Linux',
-        'homelab   Ubuntu Server (makkina.soul)',
-        'cloud     Cloudflare · AWS · Azure',
-        'ai        Claude · Antigravity · OCR',
-      ],
-    },
-  ]);
-
-  const runCommand = (rawCmd: string) => {
-    const cmd = rawCmd.trim().toLowerCase();
-    if (!cmd) return;
-
-    if (cmd === 'clear') {
-      setHistory([]);
-      return;
-    }
-
-    let lines: string[];
-
-    switch (cmd) {
-      case 'help':
-        lines =
-          lang === 'pt'
-            ? [
-                'comandos: whoami, stack, cloud, ai, projects, contact, clear',
-                'dica: clique nos atalhos abaixo ou digite qualquer comando.',
-              ]
-            : [
-                'commands: whoami, stack, cloud, ai, projects, contact, clear',
-                'tip: click any shortcut below or type a command.',
-              ];
-        break;
-      case 'whoami':
-        lines = [
-          `Andreas Yuji Fujiki (${age}y) - São Paulo, BR`,
-          lang === 'pt'
-            ? 'Codando desde os 11 · Eng. Software EAD (UNISA) · CLT/PJ'
-            : 'Coding since age 11 · B.Sc. Software Eng. (UNISA) · Full-time/Contract',
-        ];
-        break;
-      case 'stack':
-        lines = [
-          'frontend  TypeScript · React · React Native · Svelte · SCSS',
-          'backend   Node.js · NestJS · Express · Prisma · MariaDB · PHP',
-          'arch      Microservices · REST · Asaas Payments · Kanban',
-        ];
-        break;
-      case 'cloud':
-        lines = [
-          'providers Cloudflare · AWS · Azure',
-          'servers   Ubuntu Server · VPS · Self-Hosting',
-          'desktop   Mint -> Pop!_OS -> Ubuntu -> Arch -> Fedora -> MX -> Kubuntu -> Omarchy',
-        ];
-        break;
-      case 'ai':
-        lines = [
-          'tools     Claude · Antigravity · OCR & Vision',
-          lang === 'pt'
-            ? 'pratica   Engenharia de prompts · Revisão de código · Agentes no homelab'
-            : 'workflow  Prompt engineering · AI code review · Self-hosted agents',
-        ];
-        break;
-      case 'projects':
-        lines = [
-          '01 webswitch-browser  (web browser for devs)',
-          '02 makkina.soul       (self-hosted life OS + Claude + WhatsApp)',
-          '03 me-indica-la       (local services marketplace + billing)',
-          '04 omarchy-plugins    (storefront + keymap-picker OSS)',
-        ];
-        break;
-      case 'contact':
-        lines = [
-          `email     ${PROFILE_LINKS.email}`,
-          'whatsapp  +55 11 99235-1116',
-          'instagram @sun.developer',
-        ];
-        break;
-      case 'cat':
-      case 'meow':
-        lines = ['(=^･ω･^=)  meow.sh running smoothly on omarchy.'];
-        break;
-      default:
-        lines = [
-          lang === 'pt'
-            ? `zsh: comando não encontrado: ${cmd} (tente "help")`
-            : `zsh: command not found: ${cmd} (try "help")`,
-        ];
-    }
-
-    setHistory((prev) => [...prev.slice(-3), { id: Date.now(), cmd, lines }]);
-  };
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    runCommand(input);
-    setInput('');
-  };
 
   return (
     <section id="top" className="hero">
@@ -203,7 +94,7 @@ export function Hero({ lang }: HeroProps) {
           </div>
         </div>
 
-        {/* Real interactive minimal shell (Ghostty / Omarchy style) */}
+        {/* Interactive Product Spec Card (Bold Tech Clean Art) */}
         <div className="hero__visual">
           <div className="hero__visual-header">
             <span className="hero__status-pill">{copy.badge[lang]}</span>
@@ -212,71 +103,170 @@ export function Hero({ lang }: HeroProps) {
             <div className="spec-cat-perch" title="meow.sh">
               <BlackCatSvg className="spec-cat-svg" />
             </div>
-
-            <div
-              className="shell-box"
-              onClick={() => inputRef.current?.focus()}
-            >
-              <div className="shell-box__bar">
-                <span className="shell-box__title">zsh · andreas@omarchy:~</span>
-                <span className="shell-box__server">
-                  <ServerLedsSvg />
-                  <span>ubuntu-server</span>
-                </span>
+            <div className="spec-card">
+            <div className="spec-card__topbar">
+              <div className="spec-card__dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
               </div>
+              <span className="spec-card__filename">engineer.spec.ts</span>
+              <span className="spec-card__version">v2026.12</span>
+            </div>
 
-              <div className="shell-box__output" aria-live="polite">
-                {history.map((entry) => (
-                  <div key={entry.id} className="shell-entry">
-                    <div className="shell-entry__cmd">
-                      <span className="shell-prompt">~</span>
-                      <span className="shell-arrow">❯</span>
-                      <span>{entry.cmd}</span>
-                    </div>
-                    <div className="shell-entry__lines">
-                      {entry.lines.map((line, i) => (
-                        <div key={i} className="shell-line">
-                          {line}
-                        </div>
-                      ))}
+            <div className="spec-card__tabs" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'profile'}
+                className={`spec-card__tab ${activeTab === 'profile' ? 'is-active' : ''}`}
+                onClick={() => setActiveTab('profile')}
+              >
+                <Cpu size={14} />
+                <span>{lang === 'pt' ? 'Resumo' : 'Profile'}</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'architecture'}
+                className={`spec-card__tab ${activeTab === 'architecture' ? 'is-active' : ''}`}
+                onClick={() => setActiveTab('architecture')}
+              >
+                <Layers size={14} />
+                <span>{lang === 'pt' ? 'Destaques' : 'Proof'}</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'terminal'}
+                className={`spec-card__tab ${activeTab === 'terminal' ? 'is-active' : ''}`}
+                onClick={() => setActiveTab('terminal')}
+              >
+                <Terminal size={14} />
+                <span>Terminal</span>
+              </button>
+            </div>
+
+            <div className="spec-card__body">
+              {activeTab === 'profile' && (
+                <div className="spec-panel">
+                  <div className="spec-row">
+                    <span className="spec-row__key">role</span>
+                    <span className="spec-row__val">Fullstack & Product Engineer</span>
+                  </div>
+                  <div className="spec-row">
+                    <span className="spec-row__key">coding_since</span>
+                    <span className="spec-row__val">
+                      {lang === 'pt' ? '11 anos (8+ anos de prática)' : 'Age 11 (8+ yrs hands-on)'}
+                    </span>
+                  </div>
+                  <div className="spec-row">
+                    <span className="spec-row__key">degree</span>
+                    <span className="spec-row__val">
+                      {lang === 'pt'
+                        ? 'Eng. de Software · UNISA (2026–2029)'
+                        : 'Software Eng. · UNISA (2026–2029)'}
+                    </span>
+                  </div>
+                  <div className="spec-row">
+                    <span className="spec-row__key">core_stack</span>
+                    <div className="spec-row__tags">
+                      <span>TypeScript</span>
+                      <span>React</span>
+                      <span>Node</span>
+                      <span>AI</span>
+                      <span>Cloud</span>
+                      <span>Linux</span>
                     </div>
                   </div>
-                ))}
+                  <div className="spec-row">
+                    <span className="spec-row__key">languages</span>
+                    <span className="spec-row__val">
+                      {lang === 'pt'
+                        ? 'PT-BR (Nativo) · EN (Intermediário)'
+                        : 'PT-BR (Native) · EN (Intermediate)'}
+                    </span>
+                  </div>
+                </div>
+              )}
 
-                <form className="shell-input-row" onSubmit={handleSubmit}>
-                  <span className="shell-prompt">~</span>
-                  <span className="shell-arrow">❯</span>
-                  <input
-                    ref={inputRef}
-                    type="text"
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    className="shell-input"
-                    spellCheck={false}
-                    autoComplete="off"
-                    aria-label={lang === 'pt' ? 'Comando do terminal' : 'Terminal command'}
-                    placeholder={lang === 'pt' ? 'digite "help"...' : 'type "help"...'}
-                  />
-                </form>
-              </div>
+              {activeTab === 'architecture' && (
+                <div className="spec-panel spec-panel--proof">
+                  <div className="proof-item">
+                    <CheckCircle2 size={16} className="proof-item__icon" />
+                    <div>
+                      <strong>{lang === 'pt' ? 'Performance 30x+' : '30x+ Performance'}</strong>
+                      <p>
+                        {lang === 'pt'
+                          ? 'Refatoração de legado de >1min para 1–2s de carregamento.'
+                          : 'Refactored legacy app from >1min down to 1–2s load time.'}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="proof-item">
+                    <CheckCircle2 size={16} className="proof-item__icon" />
+                    <div>
+                      <strong>{lang === 'pt' ? 'Liderança & Processo' : 'Leadership & Process'}</strong>
+                      <p>
+                        {lang === 'pt'
+                          ? 'Kanban implantado, testes técnicos criados e entrevistas conduzidas.'
+                          : 'Introduced Kanban, authored hiring tests, interviewed devs.'}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="proof-item">
+                    <CheckCircle2 size={16} className="proof-item__icon" />
+                    <div>
+                      <strong>{lang === 'pt' ? 'AI, Cloud & Microservices' : 'AI, Cloud & Microservices'}</strong>
+                      <p>
+                        {lang === 'pt'
+                          ? 'Cloudflare, AWS, Azure, microsserviços, Claude, OCR e servidores Linux.'
+                          : 'Cloudflare, AWS, Azure, microservices, Claude, OCR & Linux servers.'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
 
-              <div className="shell-box__shortcuts">
-                {QUICK_COMMANDS.map((cmd) => (
-                  <button
-                    key={cmd}
-                    type="button"
-                    className="shell-shortcut"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      runCommand(cmd);
-                      inputRef.current?.focus();
-                    }}
-                  >
-                    {cmd}
-                  </button>
-                ))}
-              </div>
+              {activeTab === 'terminal' && (
+                <div className="spec-panel spec-panel--terminal">
+                  <div className="term-line">
+                    <span className="term-prompt">$</span> whoami
+                  </div>
+                  <div className="term-out">andreas-yuji-fujiki ({age}y · SP/BR)</div>
+
+                  <div className="term-line">
+                    <span className="term-prompt">$</span> cat ./mindset.txt
+                  </div>
+                  <div className="term-out">
+                    {lang === 'pt'
+                      ? 'Código limpo + visão de produto + zero medo de legado.'
+                      : 'Clean code + product vision + fearless with legacy.'}
+                  </div>
+
+                  <div className="term-line">
+                    <span className="term-prompt">$</span> ls ./flagships
+                  </div>
+                  <div className="term-out term-out--accent">
+                    webswitch-browser/ makkina.soul/ me-indica-la/ omarchy-plugins/
+                  </div>
+
+                  <div className="term-line">
+                    <span className="term-prompt">$</span>{' '}
+                    <span className="term-cursor" aria-hidden="true" />
+                  </div>
+                </div>
+              )}
             </div>
+
+            <div className="spec-card__footer">
+              <span className="spec-card__server-meta">
+                <ServerLedsSvg />
+                <span>OMARCHY DESKTOP · UBUNTU SERVER</span>
+              </span>
+              <span className="spec-card__ready">● READY TO SHIP</span>
+            </div>
+          </div>
           </div>
         </div>
       </div>

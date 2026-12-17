@@ -20,13 +20,30 @@
   transition: transform 0.4s $ease-out, border-color 0.3s ease, box-shadow 0.4s $ease-out;
 
   &:hover {
-    transform: scale(1.022);
+    transform: scale(1.018);
     border-color: $border-strong;
     box-shadow: $shadow-lg;
 
     .spotlight-photo__img {
       transform: scale(1.04);
-      opacity: 1;
+    }
+
+    .spotlight-photo__veil {
+      opacity: 0;
+    }
+
+    .spotlight-photo__caption {
+      top: 0.75rem;
+      left: calc(100% - 0.75rem);
+      transform: translate(-100%, 0);
+      font-size: 0.74rem;
+      font-weight: 500;
+      text-align: right;
+      max-width: 78%;
+      padding: 0.32rem 0.65rem;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      border-radius: 3px;
     }
 
     .spotlight-photo__placeholder {
@@ -35,19 +52,84 @@
   }
 
   &__frame {
+    position: relative;
     width: 100%;
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 1 / 1;
+    max-height: 440px;
     overflow: hidden;
-    background: $bg-subtle;
+    background: #000000;
+  }
+
+  &__veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.72);
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 0.45s $ease-out;
+  }
+
+  &__caption {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    max-width: 82%;
+    font-family: $font-display;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.38;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: #ffffff;
+    padding: 0.25rem 0.5rem;
+    background: transparent;
+    pointer-events: none;
+    transition:
+      top 0.48s $ease-out,
+      left 0.48s $ease-out,
+      transform 0.48s $ease-out,
+      font-size 0.4s $ease-out,
+      padding 0.4s $ease-out,
+      background-color 0.4s $ease-out;
+  }
+
+  &__ai-note {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.5rem;
+    background: rgba(9, 9, 11, 0.62);
+    backdrop-filter: blur(6px);
+    color: rgba(255, 255, 255, 0.84);
+    font-family: $font-mono;
+    font-size: 0.63rem;
+    letter-spacing: 0.02em;
+    border-radius: 3px;
+    pointer-events: auto;
+    user-select: none;
   }
 
   &__img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center center;
     display: block;
-    opacity: 0.92;
-    transition: transform 0.45s $ease-out, opacity 0.35s ease;
+    transition: transform 0.5s $ease-out;
+
+    &--contain {
+      object-fit: contain;
+      object-position: center;
+      padding: 0.75rem;
+    }
   }
 
   &__placeholder {
@@ -61,6 +143,7 @@
     padding: 1.5rem;
     text-align: center;
     color: $ink-muted;
+    background: $bg-subtle;
     opacity: 0.85;
     transition: opacity 0.3s ease;
 

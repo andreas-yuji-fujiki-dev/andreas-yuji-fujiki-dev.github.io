@@ -139,57 +139,87 @@ export const UI_COPY = {
   spotlightPhotos: [
     {
       id: 'photo-1',
-      url: '', // ex: '/photos/foto-1.jpg'
-      caption: { pt: 'Foto 01 - coloque sua imagem em /public/photos/', en: 'Photo 01 - add your image in /public/photos/' },
+      url: '/photos/foto-1.jpg',
+      caption: {
+        pt: '2017 · Vendo tutoriais e anotando tudo no caderno',
+        en: '2017 · Watching tutorials and taking notes',
+      },
       placeholderHint: '/public/photos/foto-1.jpg',
+      position: 'center top',
     },
     {
       id: 'photo-2',
-      url: '', // ex: '/photos/foto-2.jpg'
-      caption: { pt: 'Foto 02 - coloque sua imagem em /public/photos/', en: 'Photo 02 - add your image in /public/photos/' },
+      url: '/photos/foto-2.jpg',
+      caption: {
+        pt: '2026 · Engenheiro Fullstack',
+        en: '2026 · Fullstack Engineer',
+      },
       placeholderHint: '/public/photos/foto-2.jpg',
+      position: 'center 25%',
     },
   ],
   archiveSpotlightPhotos: [
     {
       id: 'photo-3',
-      url: '', // ex: '/photos/foto-3.jpg'
-      caption: { pt: 'Foto 03 - coloque sua imagem em /public/photos/', en: 'Photo 03 - add your image in /public/photos/' },
+      url: '/photos/foto-3.jpg',
+      caption: {
+        pt: 'Máquina principal, adesivos e mouse de guerra',
+        en: 'Daily driver laptop, stickers & main mouse',
+      },
       placeholderHint: '/public/photos/foto-3.jpg',
+      position: 'center bottom',
     },
     {
       id: 'photo-4',
-      url: '', // ex: '/photos/foto-4.jpg'
-      caption: { pt: 'Foto 04 - coloque sua imagem em /public/photos/', en: 'Photo 04 - add your image in /public/photos/' },
+      url: '/photos/foto-4.jpg',
+      caption: {
+        pt: 'Meus olhos e minha antiga mesa',
+        en: 'My glasses and my old desk',
+      },
       placeholderHint: '/public/photos/foto-4.jpg',
     },
   ],
   skillsSpotlightPhotos: [
     {
       id: 'photo-5',
-      url: '', // ex: '/photos/foto-5.jpg'
-      caption: { pt: 'Foto 05 - coloque sua imagem em /public/photos/', en: 'Photo 05 - add your image in /public/photos/' },
+      url: '/photos/foto-5.jpg',
+      caption: {
+        pt: 'Outras pessoas leem o código que você escreve',
+        en: 'Other people read the code you write',
+      },
       placeholderHint: '/public/photos/foto-5.jpg',
+      position: 'center bottom',
     },
     {
       id: 'photo-6',
-      url: '', // ex: '/photos/foto-6.jpg'
-      caption: { pt: 'Foto 06 - coloque sua imagem em /public/photos/', en: 'Photo 06 - add your image in /public/photos/' },
+      url: '/photos/foto-6.jpg',
+      caption: {
+        pt: 'Arquitetura de Software & Ultra-Aprendizado',
+        en: 'Software Architecture & Ultralearning',
+      },
       placeholderHint: '/public/photos/foto-6.jpg',
+      position: 'center bottom',
     },
   ],
   booksSpotlightPhotos: [
     {
       id: 'photo-7',
-      url: '', // ex: '/photos/foto-7.jpg'
-      caption: { pt: 'Foto 07 - coloque sua imagem em /public/photos/', en: 'Photo 07 - add your image in /public/photos/' },
+      url: '/photos/foto-7.jpg',
+      caption: {
+        pt: 'Meu primeiro deck de Magic · Tidus Counter Blitz',
+        en: 'My first Magic deck · Tidus Counter Blitz',
+      },
       placeholderHint: '/public/photos/foto-7.jpg',
     },
     {
       id: 'photo-8',
-      url: '', // ex: '/photos/foto-8.jpg'
-      caption: { pt: 'Foto 08 - coloque sua imagem em /public/photos/', en: 'Photo 08 - add your image in /public/photos/' },
+      url: '/photos/foto-8.jpg',
+      caption: {
+        pt: 'Os clássicos da base, dois cadernos e uns bolinhos',
+        en: 'The foundational books, two notebooks & snacks',
+      },
       placeholderHint: '/public/photos/foto-8.jpg',
+      position: 'center bottom',
     },
   ],
   sections: {
@@ -1303,13 +1333,13 @@ export const GALLERY_SLIDES: GallerySlide[] = [
   },
   {
     id: 'slide-4',
-    imageUrl: '', // ex: '/gallery/lifestyle.jpg'
-    tag: { pt: 'BASTIDORES', en: 'BEHIND THE SCENES' },
-    title: { pt: 'Fora do código', en: 'Off the clock' },
+    imageUrl: '/gallery/magic-deck.jpg',
+    tag: { pt: 'BASTIDORES · MTG', en: 'BEHIND THE SCENES · MTG' },
+    title: { pt: 'Magic: The Gathering (Tidus, Yuna’s Guardian)', en: 'Magic: The Gathering (Tidus, Yuna’s Guardian)' },
     caption: {
-      pt: 'Decks de Magic, livros, setup de trabalho ou qualquer registro que você queira compartilhar com quem visita o portfólio.',
-      en: 'Magic decks, bookshelf, workspace, or any snapshot you want visitors to see.',
+      pt: 'Fora do terminal: deck Commander de Magic: The Gathering × Final Fantasy X.',
+      en: 'Off the clock: Magic: The Gathering × Final Fantasy X Commander deck.',
     },
-    placeholderHint: '/public/gallery/lifestyle.jpg',
+    placeholderHint: '/public/gallery/magic-deck.jpg',
   },
 ];

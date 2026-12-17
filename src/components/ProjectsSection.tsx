@@ -1,0 +1,210 @@
+import { useState } from 'react';
+import { ArrowUpRight, ChevronDown, ChevronUp, FolderGit2, Layers } from 'lucide-react';
+import { ARCHIVE_PROJECTS, FEATURED_PROJECTS, UI_COPY } from '../data/portfolioData';
+import { ArchiveCategory, Language } from '../types/portfolio';
+import './ProjectsSection.scss';
+
+interface ProjectsSectionProps {
+  lang: Language;
+}
+
+type FilterOption = 'all' | ArchiveCategory;
+
+export function ProjectsSection({ lang }: ProjectsSectionProps) {
+  const [expandedId, setExpandedId] = useState<string | null>('webswitch-browser');
+  const [archiveFilter, setArchiveFilter] = useState<FilterOption>('all');
+  const [showArchive, setShowArchive] = useState(false);
+
+  const section = UI_COPY.sections.projects;
+
+  const filteredArchive =
+    archiveFilter === 'all'
+      ? ARCHIVE_PROJECTS
+      : ARCHIVE_PROJECTS.filter((p) => p.category === archiveFilter);
+
+  const filterLabels: Record<FilterOption, { pt: string; en: string }> = {
+    all: { pt: 'Todos', en: 'All' },
+    freelance: { pt: 'Freelas & Real-World', en: 'Client & Real-World' },
+    opensource: { pt: 'Open Source', en: 'Open Source' },
+    backend: { pt: 'Backend & Desafios', en: 'Backend & Challenges' },
+    foundations: { pt: 'Estudos & Extensão', en: 'Studies & Extension' },
+  };
+
+  return (
+    <section id="projects" className="section projects">
+      <div className="section-container">
+        <header className="section-header">
+          <span className="section-header__index">{section.index}</span>
+          <h2 className="section-header__title">{section.title[lang]}</h2>
+          <p className="section-header__subtitle">{section.subtitle[lang]}</p>
+        </header>
+
+        <div className="featured-grid">
+          {FEATURED_PROJECTS.map((project, idx) => {
+            const isOpen = expandedId === project.id;
+            return (
+              <article
+                key={project.id}
+                className={`case-card ${isOpen ? 'is-expanded' : ''}`}
+              >
+                <div className="case-card__top">
+                  <div className="case-card__meta">
+                    <span className="case-card__num">0{idx + 1}</span>
+                    <span className="case-card__cat">{project.category[lang]}</span>
+                    <span className="case-card__year">{project.year}</span>
+                  </div>
+                  {project.badge && (
+                    <span className="case-card__badge">{project.badge[lang]}</span>
+                  )}
+                </div>
+
+                <h3 className="case-card__title">{project.title}</h3>
+                <p className="case-card__tagline">{project.tagline[lang]}</p>
+
+                <div className="case-card__stack">
+                  {project.stack.map((tech) => (
+                    <span key={tech} className="pill-tag">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {isOpen && (
+                  <div className="case-card__details">
+                    <div className="case-detail">
+                      <span>{lang === 'pt' ? 'PROBLEMA' : 'PROBLEM'}</span>
+                      <p>{project.problem[lang]}</p>
+                    </div>
+                    <div className="case-detail">
+                      <span>{lang === 'pt' ? 'SOLUÇÃO & DECISÕES' : 'SOLUTION & ARCHITECTURE'}</span>
+                      <p>{project.solution[lang]}</p>
+                    </div>
+                    <div className="case-detail">
+                      <span>{lang === 'pt' ? 'RESULTADO' : 'OUTCOME'}</span>
+                      <p>{project.impact[lang]}</p>
+                    </div>
+                  </div>
+                )}
+
+                <div className="case-card__footer">
+                  <button
+                    type="button"
+                    className="case-card__toggle"
+                    onClick={() => setExpandedId(isOpen ? null : project.id)}
+                  >
+                    <Layers size={15} />
+                    <span>
+                      {isOpen
+                        ? lang === 'pt'
+                          ? 'Ocultar detalhes'
+                          : 'Hide details'
+                        : lang === 'pt'
+                          ? 'Ver detalhes'
+                          : 'View details'}
+                    </span>
+                    {isOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                  </button>
+
+                  <div className="case-card__links">
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="case-card__ext"
+                    >
+                      <span>GitHub</span>
+                      <ArrowUpRight size={15} />
+                    </a>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="case-card__ext"
+                      >
+                        <span>Repo 2</span>
+                        <ArrowUpRight size={15} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Layer 2: Collapsible Full Archive */}
+        <div className="archive-panel">
+          <div className="archive-panel__header">
+            <div>
+              <h3 className="archive-panel__title">
+                <FolderGit2 size={18} />
+                <span>{section.archiveTitle[lang]}</span>
+                <span className="archive-panel__count">{ARCHIVE_PROJECTS.length}</span>
+              </h3>
+              <p className="archive-panel__subtitle">{section.archiveSubtitle[lang]}</p>
+            </div>
+            <button
+              type="button"
+              className="btn btn--secondary"
+              onClick={() => setShowArchive((prev) => !prev)}
+            >
+              <span>
+                {showArchive
+                  ? lang === 'pt'
+                    ? 'Recolher arquivo'
+                    : 'Collapse archive'
+                  : lang === 'pt'
+                    ? 'Explorar outros projetos'
+                    : 'Explore more projects'}
+              </span>
+              {showArchive ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
+          </div>
+
+          {showArchive && (
+            <div className="archive-panel__body">
+              <div className="archive-filters" role="tablist">
+                {(Object.keys(filterLabels) as FilterOption[]).map((key) => (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={archiveFilter === key}
+                    className={`archive-filter ${archiveFilter === key ? 'is-active' : ''}`}
+                    onClick={() => setArchiveFilter(key)}
+                  >
+                    {filterLabels[key][lang]}
+                  </button>
+                ))}
+              </div>
+
+              <div className="archive-grid">
+                {filteredArchive.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="archive-item"
+                  >
+                    <div className="archive-item__top">
+                      <strong>{item.name}</strong>
+                      <ArrowUpRight size={15} className="archive-item__arrow" />
+                    </div>
+                    <p className="archive-item__desc">{item.description[lang]}</p>
+                    <div className="archive-item__stack">
+                      {item.stack.map((s) => (
+                        <span key={s}>{s}</span>
+                      ))}
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

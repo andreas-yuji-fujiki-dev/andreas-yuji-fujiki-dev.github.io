@@ -70,6 +70,18 @@ function ProjectCardCarousel({ images, projectTitle, lang }: ProjectCardCarousel
 
           <button
             type="button"
+            className="project-carousel__expand-overlay"
+            onClick={() => setIsMaximized(true)}
+            aria-label={lang === 'pt' ? 'Ampliar galeria em tela cheia' : 'Expand gallery fullscreen'}
+          >
+            <span className="project-carousel__expand-pill">
+              <Maximize2 size={14} />
+              <span>{lang === 'pt' ? 'Ver em tela cheia' : 'View fullscreen'}</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
             className="project-carousel__maximize"
             onClick={() => setIsMaximized(true)}
             aria-label={lang === 'pt' ? 'Maximizar imagens' : 'Maximize images'}
@@ -83,7 +95,10 @@ function ProjectCardCarousel({ images, projectTitle, lang }: ProjectCardCarousel
               <button
                 type="button"
                 className="project-carousel__arrow"
-                onClick={goPrev}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goPrev();
+                }}
                 aria-label={lang === 'pt' ? 'Imagem anterior' : 'Previous image'}
               >
                 <ChevronLeft size={15} />
@@ -91,7 +106,10 @@ function ProjectCardCarousel({ images, projectTitle, lang }: ProjectCardCarousel
               <button
                 type="button"
                 className="project-carousel__arrow"
-                onClick={goNext}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goNext();
+                }}
                 aria-label={lang === 'pt' ? 'Próxima imagem' : 'Next image'}
               >
                 <ChevronRight size={15} />

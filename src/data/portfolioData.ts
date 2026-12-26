@@ -293,80 +293,173 @@ export const UI_COPY = {
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: 'webswitch-browser',
-    title: 'WebSwitch Browser',
+    title: 'Webswitch Browser',
     tagline: {
-      pt: 'Um navegador web construído sob medida para o fluxo de trabalho de desenvolvedores.',
-      en: 'A purpose-built web browser crafted specifically for developer workflows.',
+      pt: 'Navegador Linux minimalista e privado para devs em TypeScript, WebKitGTK 6 e GTK 4 - zero requests próprios, testes multi-browser dentro da aba, extensões MV3 e UI 100% via CSS.',
+      en: 'Minimal, private Linux browser for developers in TypeScript, WebKitGTK 6 & GTK 4 - zero unsolicited requests, in-tab multi-browser testing, MV3 extensions & full CSS theming.',
     },
-    category: { pt: 'Developer Tooling', en: 'Developer Tooling' },
+    category: { pt: 'Browser & Systems · Linux', en: 'Browser & Systems · Linux' },
     year: '2026',
-    badge: { pt: 'Projeto Autoral', en: 'Flagship Build' },
+    badge: { pt: 'Open Source · GPL-3.0', en: 'Open Source · GPL-3.0' },
     images: [
       {
         id: 'ws-1',
-        url: '',
-        caption: { pt: 'Interface principal do WebSwitch Browser', en: 'WebSwitch Browser main interface' },
-        placeholderHint: '/public/projects/webswitch-1.png',
+        url: '/projects/webswitch-1.jpg',
+        caption: {
+          pt: 'Tela inicial (.webswitch/?q=), barra minimalista e UI estilizável via user.css',
+          en: 'Home screen (.webswitch/?q=), minimal toolbar & live user.css theming',
+        },
+        placeholderHint: '/public/projects/webswitch-1.jpg',
+      },
+      {
+        id: 'ws-11',
+        url: '/projects/webswitch-11.png',
+        caption: {
+          pt: 'Seletor rápido de mecanismo de busca direto na tela inicial (DuckDuckGo, Brave Search, Startpage, Ecosia, Google, Bing)',
+          en: 'Quick search engine picker right on the home screen (DuckDuckGo, Brave Search, Startpage, Ecosia, Google, Bing)',
+        },
+        placeholderHint: '/public/projects/webswitch-11.png',
       },
       {
         id: 'ws-2',
-        url: '',
-        caption: { pt: 'Troca rápida de contextos e fluxo via teclado', en: 'Fast context switching & keyboard flow' },
-        placeholderHint: '/public/projects/webswitch-2.png',
+        url: '/projects/webswitch-2.jpg',
+        caption: {
+          pt: 'webswitch://cookies - busca, controle por empresa e regra "Only on..." (ativa o cookie só no site escolhido)',
+          en: 'webswitch://cookies - search, per-company rules & "Only on..." site-scoped activation',
+        },
+        placeholderHint: '/public/projects/webswitch-2.jpg',
+      },
+      {
+        id: 'ws-3',
+        url: '/projects/webswitch-3.jpg',
+        caption: {
+          pt: 'webswitch://settings - configurações gerais de performance, GPU integrada, privacidade e busca',
+          en: 'webswitch://settings - general settings for performance, integrated GPU, privacy & search',
+        },
+        placeholderHint: '/public/projects/webswitch-3.jpg',
+      },
+      {
+        id: 'ws-4',
+        url: '/projects/webswitch-4.jpg',
+        caption: {
+          pt: 'webswitch://themes - crie seu próprio tema configurando as cores ou instale temas do VS Code',
+          en: 'webswitch://themes - build custom color themes or install VS Code themes directly',
+        },
+        placeholderHint: '/public/projects/webswitch-4.jpg',
+      },
+      {
+        id: 'ws-5',
+        url: '/projects/webswitch-5.jpg',
+        caption: {
+          pt: 'webswitch://extensions - instala da Chrome Web Store exibindo APIs suportadas e avisos de rastreamento/permissões antes de aceitar',
+          en: 'webswitch://extensions - install from Chrome Web Store with supported API breakdown and clear privacy warnings before confirming',
+        },
+        placeholderHint: '/public/projects/webswitch-5.jpg',
+      },
+      {
+        id: 'ws-6',
+        url: '/projects/webswitch-6.jpg',
+        caption: {
+          pt: 'webswitch://keybindings - atalhos de teclado 100% customizáveis salvos em JSON',
+          en: 'webswitch://keybindings - fully customizable keyboard shortcuts saved in JSON',
+        },
+        placeholderHint: '/public/projects/webswitch-6.jpg',
+      },
+      {
+        id: 'ws-7',
+        url: '/projects/webswitch-7.jpg',
+        caption: {
+          pt: 'webswitch://history - histórico local agrupado por dia com busca instantânea',
+          en: 'webswitch://history - local-only browsing history grouped by day with instant search',
+        },
+        placeholderHint: '/public/projects/webswitch-7.jpg',
+      },
+      {
+        id: 'ws-8',
+        url: '/projects/webswitch-8.jpg',
+        caption: {
+          pt: 'webswitch://dev-settings - alterne, instale, atualize ou remova versões de DevTools (Chrome DevTools e Safari Web Inspector)',
+          en: 'webswitch://dev-settings - switch, install, update or remove DevTools releases (Chrome DevTools & Safari Web Inspector)',
+        },
+        placeholderHint: '/public/projects/webswitch-8.jpg',
+      },
+      {
+        id: 'ws-9',
+        url: '/projects/webswitch-9.jpg',
+        caption: {
+          pt: 'webswitch://browsers - instale, atualize ou remova apenas as bases de outros navegadores (Chrome/Blink, Firefox/Gecko, Opera) sem instalar o browser inteiro, com perfil descartável por aba',
+          en: 'webswitch://browsers - install, update or remove lightweight browser bases (Chrome/Blink, Firefox/Gecko, Opera) instead of full browsers, with an ephemeral profile per tab',
+        },
+        placeholderHint: '/public/projects/webswitch-9.jpg',
+      },
+      {
+        id: 'ws-10',
+        url: '/projects/webswitch-10.jpg',
+        caption: {
+          pt: 'YouTube rodando dentro do Opera 142 embarcado diretamente em uma aba do Webswitch',
+          en: 'YouTube running inside Opera 142 embedded directly within a Webswitch tab',
+        },
+        placeholderHint: '/public/projects/webswitch-10.jpg',
       },
     ],
     problem: {
-      pt: 'Navegadores tradicionais são pensados para consumo genérico de mídia, gerando atrito quando devs precisam alternar contextos, ambientes locais, contas e ferramentas o dia inteiro.',
-      en: 'Mainstream browsers optimize for general media consumption, creating friction when engineers constantly switch contexts, local environments, and dev tools.',
+      pt: 'Navegadores tradicionais disparam telemetria e requests em segundo plano, poluem a interface com recursos fora do fluxo de engenharia e obrigam a manter vários browsers abertos para testar compatibilidade ou isolar cookies e extensões.',
+      en: 'Mainstream browsers fire background telemetry, clutter the UI outside dev workflows, and force engineers to juggle multiple standalone browsers just to test cross-browser rendering or isolate cookies and extensions.',
     },
     solution: {
-      pt: 'Projetei e desenvolvi um browser dedicado para devs, focado em troca ágil de contextos, produtividade via teclado e uma experiência limpa voltada para quem vive entre código e documentação.',
-      en: 'Designed and built a developer-first browser focused on rapid context switching, keyboard-centric workflows, and a distraction-free interface.',
+      pt: 'Escrevi o browser do zero em TypeScript sobre GJS, GTK 4 e WebKitGTK 6 (migrado do Electron). Implementei política medida de zero requests próprios, abertura de Chrome, Firefox, Edge e Opera dentro da própria aba via XWayland/Xlib com perfis descartáveis, suporte a extensões da Chrome Web Store (compilando 124 mil regras MV3 do uBlock para WebKit), Chrome DevTools via message bridge interno, controle de cookies por empresa, temas do Open VSX e hot-reload de user.css.',
+      en: 'Built from scratch in TypeScript on GJS, GTK 4, and WebKitGTK 6 (migrated from Electron). Implemented measured zero-request privacy, in-tab Chrome/Firefox/Edge/Opera embedding via XWayland/Xlib with ephemeral profiles, Chrome Web Store extension support (compiling 124k uBlock MV3 rules to WebKit), portless Chrome DevTools via internal bridge, per-company cookie policies, Open VSX themes, and live-reloading user.css.',
     },
     impact: {
-      pt: 'Projeto autoral construído do zero explorando arquitetura de browser, atalhos de teclado e UX para desenvolvedores.',
-      en: 'Built from scratch exploring browser architecture, keyboard workflows, and developer UX.',
+      pt: 'Engenharia de sistemas em Linux desktop: bindings GTK 4/WebKitGTK 6, sandboxing com bubblewrap, bridge interno de DevTools sem abrir portas, verificação SHA-256 de binários e suíte de selftest com screenshots.',
+      en: 'Systems engineering on Linux desktop: GTK 4/WebKitGTK 6 bindings, bubblewrap sandboxing, portless DevTools bridge, SHA-256 binary verification, and automated screenshot selftests.',
     },
-    stack: ['TypeScript', 'Browser Architecture', 'DevTools UX', 'Linux'],
+    stack: ['TypeScript', 'WebKitGTK 6', 'GTK 4 / GJS', 'XWayland / Xlib', 'Manifest V3', 'Linux'],
     githubUrl: 'https://github.com/andreas-yuji-fujiki-dev/webswitch-browser',
   },
   {
     id: 'makkina-soul',
-    title: 'Makkina.soul',
+    title: 'Makkina.soul (Macchina Core)',
     tagline: {
-      pt: 'Sistema pessoal e social de gestão de vida rodando em home server com IA (Claude) e WhatsApp.',
-      en: 'Self-hosted life OS with Kanban, habits, social layer, WhatsApp notifications & Claude AI integration.',
+      pt: 'Sistema pessoal self-hosted em React, TypeScript e Node HTTP puro - Kanban com WIP limit, rotina semanal, tracker de hábitos, overview mensal e assistente Claude executando ações tipadas via CLI.',
+      en: 'Self-hosted personal OS in React, TypeScript & pure Node HTTP - Kanban with WIP limits, weekly routines, habit tracking, monthly overview, and a Claude assistant executing typed JSON actions via CLI.',
     },
-    category: { pt: 'Fullstack + IA + Self-Hosted', en: 'Fullstack + AI + Self-Hosted' },
+    category: { pt: 'Fullstack · AI Agents · Self-Hosted', en: 'Fullstack · AI Agents · Self-Hosted' },
     year: '2026',
-    badge: { pt: 'Home Server + IA', en: 'Self-Hosted + AI' },
+    badge: { pt: 'Ubuntu Home Server + Claude', en: 'Ubuntu Home Server + Claude' },
     images: [
       {
         id: 'mk-1',
         url: '',
-        caption: { pt: 'Dashboard Kanban, rotina e agenda', en: 'Kanban, routines & calendar dashboard' },
+        caption: {
+          pt: 'Kanban com áreas/prioridades customizáveis, WIP limit e painel do Claude',
+          en: 'Kanban with custom areas/priorities, WIP limit & Claude side panel',
+        },
         placeholderHint: '/public/projects/makkina-1.png',
       },
       {
         id: 'mk-2',
         url: '',
-        caption: { pt: 'Integração com Claude e alertas no WhatsApp', en: 'Claude AI integration & WhatsApp alerts' },
+        caption: {
+          pt: 'Rotina semanal de hábitos, controle de redução e overview mensal',
+          en: 'Weekly habits grid, reduction tracker & monthly overview',
+        },
         placeholderHint: '/public/projects/makkina-2.png',
       },
     ],
     problem: {
-      pt: 'Ferramentas de produtividade costumam ficar espalhadas (tarefas em um app, rotina em outro, hábitos em outro) e sem automação conectada ao dia a dia.',
-      en: 'Productivity tools are usually split across separate apps with little automation tied into daily habits and messaging.',
+      pt: 'Organização pessoal normalmente fica espalhada entre apps separados (Kanban em um, hábitos em outro, metas em outro) sem automação conectada ao estado do dia a dia ou controle local dos dados.',
+      en: 'Personal management usually ends up scattered across disconnected apps (Kanban, habits, goals) with no local data ownership or automation tied directly to daily state.',
     },
     solution: {
-      pt: 'Criei um sistema completo rodando no meu servidor doméstico: Kanban drag-and-drop, rotinas, agenda, tracker de redução de hábitos, autenticação, camada social com privacidade configurável, alertas no WhatsApp e integração com Claude para executar ações sob comando.',
-      en: 'Built a full-stack self-hosted platform: drag-and-drop Kanban, routines, calendar, habit reduction tracker, auth, opt-in social feed, WhatsApp notifications, and Claude integration to manipulate tasks via natural language.',
+      pt: 'Construí a aplicação em React + TypeScript com servidor HTTP próprio em Node.js puro (sem framework), rodando no meu Ubuntu Server. O diferencial é a camada de IA: o backend invoca o Claude Code CLI autenticado em modo isolado (--restricted, cwd neutro, --resume por sessão) usando um protocolo de 15 ações JSON tipadas (ClaudeAction) para criar/mover cards, editar rotinas e atualizar metas direto pelo chat - além de alertas no WhatsApp e camada social.',
+      en: 'Built with React + TypeScript and a zero-framework Node.js HTTP server running on my Ubuntu home server. The backend invokes the authenticated Claude Code CLI in isolated non-interactive mode (--restricted, neutral cwd, --resume sessions) over a protocol of 15 typed JSON actions (ClaudeAction) so the assistant can mutate Kanban cards, routines, and trackers directly from chat - alongside WhatsApp alerts and a social layer.',
     },
     impact: {
-      pt: 'Roda diariamente no meu home server, juntando backend, frontend, mensageria no WhatsApp e integração com Claude.',
-      en: 'Runs daily on my home server, bringing together backend, frontend, WhatsApp messaging, and Claude integration.',
+      pt: 'Em uso diário no meu home server: integra arquitetura fullstack limpa, manipulação de processos filho no Node (stdio otimizado sem stall de stdin), protocolo estruturado de ações para LLMs e persistência local.',
+      en: 'Running daily on my home server: combines clean fullstack architecture, Node child-process orchestration (stdin-optimized stdio), structured LLM action protocols, and local persistence.',
     },
-    stack: ['TypeScript', 'React', 'Node.js', 'Claude Integration', 'WhatsApp API', 'Self-Hosted'],
+    stack: ['TypeScript', 'React', 'Node.js (HTTP)', 'Claude CLI Protocol', 'WhatsApp', 'Ubuntu Server'],
     githubUrl: 'https://github.com/andreas-yuji-fujiki-dev/makkina.soul',
   },
   {
@@ -460,15 +553,75 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     images: [
       {
         id: 'fto-1',
-        url: '',
-        caption: { pt: 'Checkout de assinatura e cadastro de cartão (Asaas)', en: 'Subscription checkout & card tokenization (Asaas)' },
-        placeholderHint: '/public/projects/fivetoone-1.png',
+        url: '/projects/fivetoone-1.jpg',
+        caption: {
+          pt: 'Landing page da Five To One English School',
+          en: 'Five To One English School landing page',
+        },
+        placeholderHint: '/public/projects/fivetoone-1.jpg',
       },
       {
         id: 'fto-2',
-        url: '',
-        caption: { pt: 'Fluxo de crédito, débito e cartão internacional', en: 'Credit, debit & international card flow' },
-        placeholderHint: '/public/projects/fivetoone-2.png',
+        url: '/projects/fivetoone-2.jpg',
+        caption: {
+          pt: 'Seleção do plano e período antes de iniciar a contratação',
+          en: 'Plan and billing period selection before starting checkout',
+        },
+        placeholderHint: '/public/projects/fivetoone-2.jpg',
+      },
+      {
+        id: 'fto-3',
+        url: '/projects/fivetoone-3.jpg',
+        caption: {
+          pt: 'Etapa 1 do checkout: dados pessoais simplificados (sem exigir endereço)',
+          en: 'Checkout step 1: streamlined personal details (no address required)',
+        },
+        placeholderHint: '/public/projects/fivetoone-3.jpg',
+      },
+      {
+        id: 'fto-4',
+        url: '/projects/fivetoone-4.jpg',
+        caption: {
+          pt: 'Etapa 2: troca rápida de plano e período de fidelidade dentro do modal',
+          en: 'Step 2: quick plan and commitment switching inside the modal',
+        },
+        placeholderHint: '/public/projects/fivetoone-4.jpg',
+      },
+      {
+        id: 'fto-5',
+        url: '/projects/fivetoone-5.jpg',
+        caption: {
+          pt: 'Etapa 2: revisão do pedido com resumo dos dados e valor do plano',
+          en: 'Step 2: order review summarizing customer details and plan pricing',
+        },
+        placeholderHint: '/public/projects/fivetoone-5.jpg',
+      },
+      {
+        id: 'fto-6',
+        url: '/projects/fivetoone-6.jpg',
+        caption: {
+          pt: 'Etapa 3: pagamento via Pix integrado à API do Asaas',
+          en: 'Step 3: Pix payment option integrated with the Asaas API',
+        },
+        placeholderHint: '/public/projects/fivetoone-6.jpg',
+      },
+      {
+        id: 'fto-7',
+        url: '/projects/fivetoone-7.jpg',
+        caption: {
+          pt: 'QR Code e código Pix Copia e Cola gerado em tempo real via Asaas',
+          en: 'Real-time Pix QR code and copy-paste payload generated via Asaas',
+        },
+        placeholderHint: '/public/projects/fivetoone-7.jpg',
+      },
+      {
+        id: 'fto-8',
+        url: '/projects/fivetoone-8.jpg',
+        caption: {
+          pt: 'Etapa 3: checkout de cartão (crédito, débito e internacional) com detecção de bandeira',
+          en: 'Step 3: card checkout (credit, debit & international) with brand detection',
+        },
+        placeholderHint: '/public/projects/fivetoone-8.jpg',
       },
     ],
     problem: {
@@ -488,40 +641,128 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: 'habilita',
-    title: 'Habilita (Produto & Arquitetura)',
+    title: 'Habilita (Produto, Fluxos & Web)',
     tagline: {
-      pt: 'Discovery de produto, arquitetura inicial, requisitos e landing page ao lado de Product Designer Sênior.',
-      en: 'Product discovery, initial system architecture, requirements & landing page alongside a Senior Product Designer.',
+      pt: 'Discovery de produto, desenho completo de fluxos de usuário no Figma (Auth, matching de instrutores, Pix, Safe Women e edge cases financeiros), arquitetura inicial e plataforma web multi-público.',
+      en: 'Product discovery, end-to-end Figma user flows (Auth, instructor matching, Pix, Safe Women & financial edge cases), initial architecture, and multi-audience web platform.',
     },
-    category: { pt: 'Produto & Arquitetura', en: 'Product & Architecture' },
+    category: { pt: 'Produto, UX Flows & Arquitetura', en: 'Product, UX Flows & Architecture' },
     year: '2025',
+    badge: { pt: 'Fluxos Figma + Web', en: 'Figma Flows + Web' },
     images: [
       {
         id: 'hab-1',
-        url: '',
-        caption: { pt: 'Landing page oficial do projeto Habilita', en: 'Habilita official landing page' },
+        url: '/projects/habilita-1.png',
+        caption: {
+          pt: 'Plataforma web da Habilita - proposta de valor para alunos, instrutores autônomos e autoescolas',
+          en: 'Habilita web platform - value proposition for students, independent instructors & driving schools',
+        },
         placeholderHint: '/public/projects/habilita-1.png',
       },
       {
         id: 'hab-2',
-        url: '',
-        caption: { pt: 'Arquitetura de informação e fluxos de usuário', en: 'Information architecture & user flows' },
+        url: '/projects/habilita-2.png',
+        caption: {
+          pt: 'Figma: mapa macro dos fluxos desenhados (Auth + jornada completa do Aluno fora do MVP)',
+          en: 'Figma: macro overview of user flows designed (Auth + full ideal Student journey)',
+        },
         placeholderHint: '/public/projects/habilita-2.png',
+      },
+      {
+        id: 'hab-3',
+        url: '/projects/habilita-3.png',
+        caption: {
+          pt: 'Fluxo de Auth no Figma: login, primeiro acesso/redefinição condicional, recuperação por código e cadastro multi-perfil',
+          en: 'Figma Auth flow: login, conditional first-access reset, email code recovery & multi-role signup',
+        },
+        placeholderHint: '/public/projects/habilita-3.png',
+      },
+      {
+        id: 'hab-4',
+        url: '/projects/habilita-4.png',
+        caption: {
+          pt: 'Base UI e Home do aluno no Figma: estados de navegação, pendências de documentos, barra de progresso da CNH e insights',
+          en: 'Figma Student Base UI & Home: navigation states, pending docs, license progress bar & insights',
+        },
+        placeholderHint: '/public/projects/habilita-4.png',
+      },
+      {
+        id: 'hab-5',
+        url: '/projects/habilita-5.png',
+        caption: {
+          pt: 'Fluxo de solicitação de aula: mapa de instrutores no raio de 5km, endereços salvos, quantidade de aulas e escolha de pagamento',
+          en: 'Class request flow: 5km nearby instructor map, saved addresses, lesson count & payment method picker',
+        },
+        placeholderHint: '/public/projects/habilita-5.png',
+      },
+      {
+        id: 'hab-6',
+        url: '/projects/habilita-6.jpg',
+        caption: {
+          pt: 'Matching e pagamento: busca em tempo real, fallback sem instrutor, cancelamento com reembolso, perfil/veículo e modal Pix com toasts',
+          en: 'Matching & checkout: live search, no-instructor fallback, refund cancellation, instructor/vehicle card & Pix modal with states',
+        },
+        placeholderHint: '/public/projects/habilita-6.jpg',
+      },
+      {
+        id: 'hab-7',
+        url: '/projects/habilita-7.jpg',
+        caption: {
+          pt: 'Segurança durante a aula: política Safe Women, compartilhamento de trajeto ao vivo, placa Mercosul e código de verificação na chegada',
+          en: 'In-lesson safety: Safe Women policy, real-time trip sharing, license plate verification & arrival PIN code',
+        },
+        placeholderHint: '/public/projects/habilita-7.jpg',
+      },
+      {
+        id: 'hab-8',
+        url: '/projects/habilita-8.jpg',
+        caption: {
+          pt: 'Edge cases financeiros: alteração de quantidade de aulas com reembolso automático via Pix ou cobrança da diferença',
+          en: 'Financial edge cases: modifying lesson count with automatic Pix refund or delta payment flow',
+        },
+        placeholderHint: '/public/projects/habilita-8.jpg',
+      },
+      {
+        id: 'hab-9',
+        url: '/projects/habilita-9.png',
+        caption: {
+          pt: 'Página "Para Pais": rastreamento do trajeto ao vivo e verificação de CNH, DETRAN e certidão do instrutor',
+          en: '"For Parents" page: live route tracking and instructor CNH, DETRAN & background verification',
+        },
+        placeholderHint: '/public/projects/habilita-9.png',
+      },
+      {
+        id: 'hab-10',
+        url: '/projects/habilita-10.png',
+        caption: {
+          pt: 'Feed de notícias integrado ao Google News acompanhando a nova regulamentação de instrutores autônomos',
+          en: 'Google News-powered feed tracking new driving instructor regulations',
+        },
+        placeholderHint: '/public/projects/habilita-10.png',
+      },
+      {
+        id: 'hab-11',
+        url: '/projects/habilita-11.png',
+        caption: {
+          pt: 'Visão do marketplace de 3 pontas: proposta integrada para Autoescolas, Instrutores e Alunos',
+          en: 'Three-sided marketplace overview: unified value for Driving Schools, Instructors & Students',
+        },
+        placeholderHint: '/public/projects/habilita-11.png',
       },
     ],
     problem: {
-      pt: 'Estruturar um novo produto digital do zero alinhando visão de negócio, restrições jurídicas, marketing, investidores e viabilidade técnica.',
-      en: 'Shape a greenfield digital product from zero while aligning business goals, legal constraints, marketing, investors, and technical feasibility.',
+      pt: 'Estruturar um marketplace de aulas de direção do zero (alunos, instrutores autônomos, autoescolas e pais), alinhando visão de negócio, regras de segurança, fluxos financeiros e viabilidade técnica.',
+      en: 'Structure a three-sided driving lessons marketplace from zero (students, independent instructors, driving schools & parents), aligning business rules, safety, payments, and technical feasibility.',
     },
     solution: {
-      pt: 'Trabalhei ao lado do Product Designer Sênior Thiago Ballock (ex-Amil/Santander) desenhando a arquitetura inicial, analisando requisitos e viabilidade, propondo a arquitetura de informação de um fluxo-chave e codando a landing page.',
-      en: 'Partnered with Senior Product Designer Thiago Ballock (ex-Amil/Santander) on initial architecture, feasibility analysis, information architecture for a core user flow, and building the landing page.',
+      pt: 'Trabalhei ao lado do Product Designer Sênior Thiago Ballock (ex-Amil/Santander) no discovery, arquitetura inicial e desenho completo dos fluxos do app no Figma - cobrindo Auth multi-perfil, busca de instrutores por mapa, matching com fallbacks, Pix/Cartão, Safe Women, compartilhamento de rota em tempo real e edge cases de reembolso/diferença - além de desenvolver a plataforma web multi-público.',
+      en: 'Partnered with Senior Product Designer Thiago Ballock (ex-Amil/Santander) on discovery, initial architecture, and end-to-end Figma app flows - covering multi-role Auth, map-based instructor search, matching fallbacks, Pix/Card checkout, Safe Women, live route sharing, and refund/delta edge cases - alongside building the multi-audience web platform.',
     },
     impact: {
-      pt: 'Marco decisivo que consolidou meu perfil como engenheiro orientado a produto, capaz de falar a língua de stakeholders e negócios.',
-      en: 'Pivotal milestone that solidified my identity as a product-minded engineer fluent in stakeholder communication.',
+      pt: 'Marco decisivo que consolidou meu perfil como engenheiro orientado a produto, unindo modelagem de fluxos/regras de negócio, arquitetura e execução frontend.',
+      en: 'Pivotal milestone that solidified my profile as a product-minded engineer combining user flow modeling, business rules, architecture, and frontend execution.',
     },
-    stack: ['Product Discovery', 'System Architecture', 'Information Architecture', 'Frontend'],
+    stack: ['Figma User Flows', 'Product Discovery', 'System Architecture', 'Information Architecture', 'Frontend'],
     githubUrl: 'https://github.com/andreas-yuji-fujiki-dev/habilita-landing-page',
   },
 ];
@@ -1300,39 +1541,50 @@ export const INTERESTS: InterestItem[] = [
 export const GALLERY_SLIDES: GallerySlide[] = [
   {
     id: 'slide-1',
-    imageUrl: '', // ex: '/gallery/webswitch-browser.png'
+    imageUrl: '/projects/webswitch-1.jpg',
     tag: { pt: 'PROJETO AUTORAL', en: 'FLAGSHIP BUILD' },
-    title: { pt: 'WebSwitch Browser em ação', en: 'WebSwitch Browser in action' },
+    title: { pt: 'Webswitch Browser em ação', en: 'Webswitch Browser in action' },
     caption: {
-      pt: 'Adicione um print do WebSwitch Browser aqui - basta salvar em /public/gallery/ e informar o caminho em GALLERY_SLIDES.',
-      en: 'Add a screenshot of WebSwitch Browser here - save it to /public/gallery/ and set imageUrl in GALLERY_SLIDES.',
+      pt: 'Tela inicial minimalista (.webswitch/?q=) rodando no Omarchy Linux com interface customizável via user.css.',
+      en: 'Minimal home screen (.webswitch/?q=) running on Omarchy Linux with live user.css theming.',
     },
-    placeholderHint: '/public/gallery/webswitch-browser.png',
+    placeholderHint: '/public/projects/webswitch-1.jpg',
   },
   {
     id: 'slide-2',
-    imageUrl: '', // ex: '/gallery/omarchy-setup.png'
-    tag: { pt: 'DESKTOP LINUX', en: 'LINUX SETUP' },
-    title: { pt: 'Setup Omarchy Linux + Plugins', en: 'Omarchy Linux Setup + Plugins' },
+    imageUrl: '/gallery/setup-homelab.jpg',
+    tag: { pt: 'LINUX & HOME SERVER', en: 'LINUX & HOME SERVER' },
+    title: { pt: 'Omarchy Linux + Ubuntu Home Server (SSH)', en: 'Omarchy Linux + Ubuntu Home Server (SSH)' },
     caption: {
-      pt: 'Espaço reservado para um print do seu ambiente Omarchy rodando seus plugins open source.',
-      en: 'Reserved space for a snapshot of your Omarchy desktop running your open-source plugins.',
+      pt: 'Setup de 3 telas: Omarchy Linux no ultrawide, notebook conectado via SSH no servidor Ubuntu em casa (makkina) e o monitor secundário apoiado no JavaScript: O Guia Definitivo.',
+      en: 'Three-screen workstation: Omarchy Linux on the ultrawide, laptop SSHed into my Ubuntu home server (makkina), and the side monitor propped up on JavaScript: The Definitive Guide.',
     },
-    placeholderHint: '/public/gallery/omarchy-setup.png',
+    placeholderHint: '/public/gallery/setup-homelab.jpg',
   },
   {
     id: 'slide-3',
-    imageUrl: '', // ex: '/gallery/makkina-soul.png'
-    tag: { pt: 'HOME SERVER + IA', en: 'SELF-HOSTED + AI' },
-    title: { pt: 'Makkina.soul & Home Server', en: 'Makkina.soul & Home Server' },
+    imageUrl: '/gallery/workstation.jpg',
+    tag: { pt: 'BASTIDORES · WORKSTATION', en: 'BEHIND THE SCENES · WORKSTATION' },
+    title: { pt: 'Estação de trabalho em casa', en: 'Home workstation' },
     caption: {
-      pt: 'Dashboard do Makkina.soul ou foto do seu servidor rodando Ubuntu Server em casa.',
-      en: 'Makkina.soul dashboard or a photo of your Ubuntu Server running at home.',
+      pt: 'Onde saem os projetos, estudos e o homelab rodando no dia a dia.',
+      en: 'Where projects, studies, and the home server come together every day.',
     },
-    placeholderHint: '/public/gallery/makkina-soul.png',
+    placeholderHint: '/public/gallery/workstation.jpg',
   },
   {
     id: 'slide-4',
+    imageUrl: '/gallery/books-stack.jpg',
+    tag: { pt: 'ESTUDOS & BIBLIOTECA', en: 'STUDY & LIBRARY' },
+    title: { pt: 'Algoritmos, UX, Produto & Marca', en: 'Algorithms, UX, Product & Brand' },
+    caption: {
+      pt: 'Pilha de leitura da biblioteca: Grokking Algorithms, Não Me Faça Pensar!, Guia de Estilo da Web, UX Design, Design de Identidade da Marca, Marketing de Permissão e Malcolm X Fala.',
+      en: 'Library stack: Grokking Algorithms, Don’t Make Me Think!, Web Style Guide, UX Design, Designing Brand Identity, Permission Marketing, and Malcolm X Speaks.',
+    },
+    placeholderHint: '/public/gallery/books-stack.jpg',
+  },
+  {
+    id: 'slide-5',
     imageUrl: '/gallery/magic-deck.jpg',
     tag: { pt: 'BASTIDORES · MTG', en: 'BEHIND THE SCENES · MTG' },
     title: { pt: 'Magic: The Gathering (Tidus, Yuna’s Guardian)', en: 'Magic: The Gathering (Tidus, Yuna’s Guardian)' },
@@ -1341,5 +1593,31 @@ export const GALLERY_SLIDES: GallerySlide[] = [
       en: 'Off the clock: Magic: The Gathering × Final Fantasy X Commander deck.',
     },
     placeholderHint: '/public/gallery/magic-deck.jpg',
+  },
+  {
+    id: 'slide-6',
+    imageUrl: '/gallery/black-cat.jpg',
+    tag: { pt: 'COMPANHEIRO DE DEBUG', en: 'DEBUGGING COMPANION' },
+    title: { pt: 'O gatinho preto da vida real', en: 'The real-life black cat' },
+    caption: {
+      pt: 'A inspiração real do gatinho preto que fica em cima do terminal na hero do portfólio.',
+      en: 'The real inspiration behind the black cat perched on top of the hero terminal.',
+    },
+    placeholderHint: '/public/gallery/black-cat.jpg',
+    position: 'center 35%',
+  },
+  {
+    id: 'slide-7',
+    imageUrl: '/gallery/fora-do-terminal.jpg',
+    tag: { pt: 'FORA DO TERMINAL', en: 'AWAY FROM KEYBOARD' },
+    title: {
+      pt: 'Minha namorada e eu (juntos há 4 anos)',
+      en: 'My girlfriend and me (together for 4 years)',
+    },
+    caption: {
+      pt: 'Momentos leves fora do terminal, longe do código e dos deploys.',
+      en: 'Light moments away from the keyboard, code, and deploys.',
+    },
+    placeholderHint: '/public/gallery/fora-do-terminal.jpg',
   },
 ];

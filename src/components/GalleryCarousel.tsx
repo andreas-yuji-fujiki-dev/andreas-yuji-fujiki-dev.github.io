@@ -64,6 +64,7 @@ export function GalleryCarousel({ lang }: GalleryCarouselProps) {
                 src={current.imageUrl}
                 alt={current.title[lang]}
                 className="carousel-stage__img"
+                style={current.position ? { objectPosition: current.position } : undefined}
                 onError={() =>
                   setFailedImages((prev) => ({ ...prev, [current.id]: true }))
                 }

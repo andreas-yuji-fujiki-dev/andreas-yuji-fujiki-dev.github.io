@@ -93,6 +93,7 @@ export interface GallerySlide {
   title: LocalizedText;
   caption: LocalizedText;
   placeholderHint?: string;
+  position?: string;
 }
 
 export interface InterestItem {

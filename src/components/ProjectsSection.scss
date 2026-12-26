@@ -185,6 +185,28 @@ $project-gap: 1.5rem;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     background: $bg-subtle;
+
+    &:hover,
+    &:focus-within {
+      .project-carousel__img {
+        transform: scale(1.025);
+      }
+
+      .project-carousel__expand-overlay {
+        opacity: 1;
+      }
+
+      .project-carousel__expand-pill {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover .project-carousel__maximize {
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
   }
 
   &__img {
@@ -192,6 +214,51 @@ $project-gap: 1.5rem;
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &__expand-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 10, 12, 0.44);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity 0.22s ease;
+
+    &:focus-visible {
+      opacity: 1;
+      outline: 2px solid $accent;
+      outline-offset: -2px;
+    }
+  }
+
+  &__expand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    padding: 0.55rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(17, 17, 20, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fafafa;
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    transform: translateY(5px) scale(0.96);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease,
+      border-color 0.15s ease;
+
+    .project-carousel__expand-overlay:hover & {
+      background: #09090b;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
   }
 
   &__placeholder {
@@ -228,7 +295,7 @@ $project-gap: 1.5rem;
     position: absolute;
     top: 0.6rem;
     right: 0.6rem;
-    z-index: 3;
+    z-index: 4;
     width: 30px;
     height: 30px;
     border-radius: $radius-sm;
@@ -238,7 +305,8 @@ $project-gap: 1.5rem;
     color: $ink-primary;
     display: grid;
     place-items: center;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+      opacity 0.18s ease;
 
     &:hover {
       background: $ink-primary;
@@ -251,6 +319,7 @@ $project-gap: 1.5rem;
     position: absolute;
     inset-inline: 0.6rem;
     top: 50%;
+    z-index: 4;
     transform: translateY(-50%);
     display: flex;
     justify-content: space-between;
